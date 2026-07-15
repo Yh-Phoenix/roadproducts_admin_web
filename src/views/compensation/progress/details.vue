@@ -961,6 +961,23 @@ export default {
 
         },
         {
+          code: "new_wts",
+          label: "委托书",
+          state: 0,
+          // 是否缴费
+          isRecover: true,
+          // 是否是自行恢复
+          isRecovery: false,
+          // 是否逃逸
+          isEscape: true,
+          // 验收审核
+          isAcceptance: false,
+          // tab切换的缴费
+          tabPay: true,
+          isShow: false,
+          compensationMethod: [1],
+        },
+        {
           code: "new_hftzd_list",
           label: "高速公路恢复通知单",
           state: 0,
@@ -1036,23 +1053,24 @@ export default {
           isShow: false,
           compensationMethod: [1],
         },
-        {
-          code: "new_wts",
-          label: "委托书",
-          state: 0,
-          // 是否缴费
-          isRecover: true,
-          // 是否是自行恢复
-          isRecovery: false,
-          // 是否逃逸
-          isEscape: true,
-          // 验收审核
-          isAcceptance: false,
-          // tab切换的缴费
-          tabPay: true,
-          isShow: false,
-          compensationMethod: [1],
-        }
+        // {
+        //   code: "new_wts",
+        //   label: "委托书",
+        //   state: 0,
+        //   // 是否缴费
+        //   isRecover: true,
+        //   // 是否是自行恢复
+        //   isRecovery: false,
+        //   // 是否逃逸
+        //   isEscape: true,
+        //   // 验收审核
+        //   isAcceptance: false,
+        //   // tab切换的缴费
+        //   tabPay: true,
+        //   isShow: false,
+        //   compensationMethod: [1],
+        // },
+
       ],
       // 赔补偿文书上传的数据(旧文书)
       oldDocumentList: [
@@ -1567,7 +1585,7 @@ export default {
           })
         }
 
-
+      
       }
 
       // 这个接口请求回来的字段是不带 new_ 的  请求的是在线编辑数据
@@ -1614,13 +1632,13 @@ export default {
       // 未逃逸
       if (data.isEscape == 0) {
 
-        let arr1 = ['new_kyjl', 'new_zfyj', 'new_xczp', 'new_tzs', 'new_pcxy']
+        let arr1 = ['new_kyjl', 'new_zfyj', 'new_xczp', 'new_tzs', 'new_pcxy', 'new_wts']
         // 办结-缴费
         if (data.compensationMethod == 1) {
           this.infoDoc.completion = this.documentList.filter(t => arr1.includes(t.code))
         }
 
-        let arr2 = ['new_kyjl', 'new_zfyj', 'new_xczp', 'new_tzs', 'new_pcxy', 'new_hfsqs', 'new_hfzz']
+        let arr2 = ['new_kyjl', 'new_zfyj', 'new_xczp', 'new_tzs', 'new_pcxy', 'new_wts', 'new_hfsqs', 'new_hfzz']
         // 办结-自行恢复
         if (data.compensationMethod == 2) {
           this.infoDoc.completion = this.documentList.filter(t => arr2.includes(t.code))
@@ -1638,13 +1656,13 @@ export default {
 
 
         // 普通缴费
-        let arr3 = ['new_pjfyj', 'new_wts']
+        let arr3 = ['new_pjfyj']
         this.infoDoc.payment = this.documentList.filter(t => arr3.includes(t.code))
 
         // 普通验收
         let arr4 = ['new_hfysd_list', 'new_hftzd_list']
         this.infoDoc.acceptance = this.documentList.filter(t => arr4.includes(t.code))
-
+  
       } else if (data.isEscape == 1) { //逃逸
         // 逃逸-办结
         let arr5 = ['new_tyjl', 'new_xczp']
@@ -1653,13 +1671,13 @@ export default {
 
 
         // 缴费-缴费
-        let arr6 = ['new_kyjl', 'new_zfyj', 'new_tzs', 'new_pcxy', 'new_pjfyj']
+        let arr6 = ['new_kyjl', 'new_zfyj', 'new_tzs', 'new_pcxy', 'new_hftzd', 'new_pjfyj']
         if (data.compensationMethod == 1) {
           this.infoDoc.payment = this.documentList.filter(t => arr6.includes(t.code))
         }
 
         // 缴费-自行恢复
-        let arr7 = ['new_kyjl', 'new_zfyj', 'new_tzs', 'new_pcxy', 'new_hfsqs', 'new_hfzz']
+        let arr7 = ['new_kyjl', 'new_zfyj', 'new_tzs', 'new_pcxy', 'new_hftzd', 'new_hfsqs', 'new_hfzz']
         if (data.compensationMethod == 2) {
           this.infoDoc.payment = this.documentList.filter(t => arr7.includes(t.code))
         }
@@ -1677,14 +1695,20 @@ export default {
         // 逃逸-验收
         let arr8 = ['new_hfysd', 'new_hftzd']
         this.infoDoc.acceptance = this.documentList.filter(t => arr8.includes(t.code))
+        if (!this.infoDoc.acceptance || this.infoDoc.acceptance.length == 0) {
+          let arr9 = ['new_hfysd_list', 'new_hftzd_list']
+          this.infoDoc.acceptance = this.documentList.filter(t => arr9.includes(t.code))
+        }
 
+
+     
 
       }
     },
 
     // 在线预览
     handlePreviewDoc({ id, fileUrl, fileName }) {
-      console.log(111);
+ 
       this.fileObj.id = id
       this.fileObj.name = fileName
       this.fileUrl = process.env.VUE_APP_BASE_API + fileUrl

@@ -284,7 +284,7 @@
                 <el-form-item label="行政许可决定书" prop="name">
                   <upload :objParams="{ replaceBtn: true, newStyleClass: true }" :atmLimit="999"
                     :filesList="item.filesList" @returnRes="_returnRes" @returnResDel="_returnResDel" :Index="index">
-                    <div class="attach_btn" v-if="item.imgsList && item.imgsList.length < 1">
+                    <div class="attach_btn" >
                       上传附件
                     </div>
                   </upload>

@@ -333,7 +333,7 @@
     message: '不能为空',
     trigger: 'blur',
   }]">
-                    <el-input :disabled="isDisabled" style="width: 152px" :min="0" v-model.number="scope.row.count" @change="changgeMoney" :controls="false"></el-input>
+                    <el-input :disabled="isDisabled" style="width: 152px" :min="0" v-model="scope.row.count" @change="changgeMoney" :controls="false"></el-input>
                   </el-form-item>
                 </template>
               </el-table-column>

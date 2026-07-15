@@ -2,7 +2,6 @@
 <template>
   <div class="app-container" v-loading="loading2">
 
-
     <div class="com_details" style="padding-bottom: 20px;">
       <div class="title">基础信息</div>
       <div class="container">
@@ -51,9 +50,7 @@
           施工地点：{{ detailInfo.place }}
         </el-row>
 
-
       </div>
-
 
     </div>
 
@@ -115,8 +112,7 @@
       <div class="title">流程进度</div>
       <div class="progress-item">
         <el-steps space="14%" :active="active">
-          <el-step v-for="(item, index) in detailInfo.processInfoList" :key="index" :title="item.processType"
-            :status="item.status ? 'finish' : ''">
+          <el-step v-for="(item, index) in detailInfo.processInfoList" :key="index" :title="item.processType" :status="item.status ? 'finish' : ''">
             <template slot="description">
               <div>{{ item.userName }}</div>
               <div>{{ item.processTime }}</div>
@@ -131,8 +127,7 @@
       <div class="title">相关材料文件</div>
 
       <div class="tab_list">
-        <div @click="clickTab(t)" :class="{ 'active_tab': currentStatus >= t.phaseType }" class="tab"
-          v-for="t in tabList" :key="t.id">
+        <div @click="clickTab(t)" :class="{ 'active_tab': currentStatus >= t.phaseType }" class="tab" v-for="t in tabList" :key="t.id">
           {{ t.label }}
         </div>
       </div>
@@ -141,8 +136,8 @@
 
       <div class="imgList">
 
-        <vxe-grid v-if="[1, 2].includes(Number(detailInfo.phaseType))" highlight-hover-row stripe resizable auto-resize
-          max-height="600" :columns="columns" :data="currentAttachDoc">
+        <vxe-grid v-if="[1, 2].includes(Number(detailInfo.phaseType))" highlight-hover-row stripe resizable auto-resize max-height="600" :columns="columns"
+          :data="currentAttachDoc">
           <!-- <template #materialsRemark="{ row }">
             <el-input v-if="edit" v-model="row.remark" placeholder="请输入"></el-input>
             <span v-if="info">{{ row.remark }}</span>
@@ -161,8 +156,8 @@
           </template>
         </vxe-grid>
 
-        <vxe-grid v-else-if="detailInfo.phaseType > 2" border highlight-hover-row stripe resizable auto-resize
-          max-height="600" :columns="columns2" :data="licenseList">
+        <vxe-grid v-else-if="detailInfo.phaseType > 2" border highlight-hover-row stripe resizable auto-resize max-height="600" :columns="columns2"
+          :span-method="mergeCellsMethod" :data="licenseList">
 
           <template #fileType>
             <span>行政许可决定书</span>
@@ -177,14 +172,14 @@
 
           <template #option="{ row }">
             <el-button type="success" @click="handleDown(row,'licenseAttachList')">下载 </el-button>
-            <el-button type="primary" @click="handlePreviewDoc(row.licenseAttachList[0].id, row.licenseAttachList[0].fileUrl, row.licenseAttachList[0].fileName)"
-              v-if="(row.licenseAttachList[0] && ['docx', 'doc', 'pdf', 'xlsx', 'xls', 'jpg', 'jpeg', 'png'].includes(row.licenseAttachList[0].fileUrl && row.licenseAttachList[0].fileUrl.split('.')[1]))">预览
+            <el-button type="primary"
+              @click="handlePreviewDoc(row.licenseAttachList[0].id, row.licenseAttachList[0].fileUrl, row.licenseAttachList[0].fileName)"
+              v-if="(row.licenseAttachList&&row.licenseAttachList[0] && ['docx', 'doc', 'pdf', 'xlsx', 'xls', 'jpg', 'jpeg', 'png'].includes(row.licenseAttachList[0].fileUrl && row.licenseAttachList[0].fileUrl.split('.')[1]))">预览
             </el-button>
           </template>
         </vxe-grid>
       </div>
     </div>
-
 
     <!--  v-if="active >= 4" -->
     <!-- <div class="materials">
@@ -206,7 +201,6 @@
         </vxe-grid>
       </div>
     </div> -->
-
 
     <div class="fallback-info" v-if="fallbackInfoData.length > 0">
       <div class="title">回退操作记录</div>
@@ -273,16 +267,13 @@
           </el-col>
         </el-row> -->
 
-
         <el-table :data="detailInfo.auditRecordList" border max-height="500">
 
           <el-table-column prop="processTime" label="操作时间" align="center">
           </el-table-column>
 
-
           <el-table-column prop="userName" label="操作人员" align="center">
           </el-table-column>
-
 
           <el-table-column prop="processStatus" label="操作内容" align="center">
           </el-table-column>
@@ -292,13 +283,9 @@
 
         </el-table>
 
-
-
       </div>
 
     </div>
-
-
 
     <!--    <img :src="img" alt="">-->
     <div>
@@ -307,8 +294,8 @@
         <div class="edit-container">
           <div v-if="edit">
             审核结果
-            <el-button style="margin-left: 20px" size="small" v-for="(item, index) in statusList" :key="index"
-              @click="handleType(item.type)" :type="item.type == param.status ? 'primary' : ''">{{ item.title
+            <el-button style="margin-left: 20px" size="small" v-for="(item, index) in statusList" :key="index" @click="handleType(item.type)"
+              :type="item.type == param.status ? 'primary' : ''">{{ item.title
               }}</el-button>
 
           </div>
@@ -325,19 +312,16 @@
         </div>
       </div>
 
-
       <div class="btn">
         <el-button type="primary" v-if="edit" @click="handleSave">提交</el-button>
         <el-button @click="goBack">返回</el-button>
       </div>
     </div>
 
-    <el-dialog class="process_orders_dialog" :visible.sync="detailsDialog" size="full" width="55%" :title="recordTitle"
-      top="20vh">
-      <el-button style="margin-bottom: 15px;" icon="el-icon-download"
-        @click="recordMultipleFileDownloads">批量下载</el-button>
-      <vxe-grid @checkbox-all="selectAllCheckboxChange" @checkbox-change="checkboxChange" highlight-hover-row stripe
-        resizable auto-resize max-height="600" :columns="recordColumns" :data="recordData">
+    <el-dialog class="process_orders_dialog" :visible.sync="detailsDialog" size="full" width="55%" :title="recordTitle" top="20vh">
+      <el-button style="margin-bottom: 15px;" icon="el-icon-download" @click="recordMultipleFileDownloads">批量下载</el-button>
+      <vxe-grid @checkbox-all="selectAllCheckboxChange" @checkbox-change="checkboxChange" highlight-hover-row stripe resizable auto-resize max-height="600"
+        :columns="recordColumns" :data="recordData">
         <template #option="{ row }">
           <el-button type="text" @click="handleDown(row)">下载 </el-button>
           <el-button type="text" @click="handlePreviewDoc(row.id, row.fileUrl, row.fileName)"
@@ -351,16 +335,25 @@
       </div>
     </el-dialog>
 
-    <el-dialog  v-loading="loadingFile" :title="fileObj.name" :visible.sync="perviewFile" width="70vw" :show-close="false" v-dialogDrag class="aboutDia">
-              <div slot="title" class="dialog-title">
-                    <div class="title-text">{{ fileObj.name || '' }}</div>
-                    <div class="title_icon">
-                        <svg t="1747898183406" class="icon" @click="lessenDialog(true)" style="cursor: pointer;" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="3641" width="24" height="24"><path d="M319.978667 304.622933V173.085867c-0.085333-23.633067 6.0672-43.204267 29.678933-43.2896h0.196267c23.748267 0.029867 34.082133 19.626667 34.146133 43.392v170.624a41.7536 41.7536 0 0 1-41.9584 41.984H171.003733c-23.739733-0.029867-42.973867-10.752-43.003733-34.5088-0.029867-23.633067 19.089067-29.568 42.7008-29.597867H302.912a17.066667 17.066667 0 0 0 17.066667-17.066667z m0 418.346667a17.066667 17.066667 0 0 0-17.066667-17.066667H170.7008c-23.611733-0.0256-42.730667-5.960533-42.7008-29.5936 0.029867-23.761067 19.264-34.478933 43.003733-34.513066H342.208a41.7536 41.7536 0 0 1 41.792 41.984v170.628266c-0.064 23.765333-10.397867 43.362133-34.146133 43.392h-0.196267c-23.611733-0.085333-29.76-19.6608-29.678933-43.2896v-131.541333z m384.042666-418.346667a17.066667 17.066667 0 0 0 17.066667 17.066667H853.2992c23.611733 0.029867 42.730667 5.9648 42.7008 29.597867-0.029867 23.7568-19.264 34.478933-43.003733 34.5088H681.792a41.7536 41.7536 0 0 1-41.792-41.984v-170.624c0.064-23.765333 10.397867-43.362133 34.146133-43.392h0.196267c23.611733 0.085333 29.76 19.656533 29.678933 43.2896v131.541333z m0 418.346667v131.541333c0.085333 23.6288-6.0672 43.204267-29.678933 43.285334h-0.196267c-23.748267-0.0256-34.082133-19.618133-34.146133-43.387734v-170.624a41.7536 41.7536 0 0 1 41.9584-41.984h171.037867c23.739733 0.029867 42.973867 10.752 43.003733 34.5088 0.029867 23.633067-19.089067 29.568-42.7008 29.597867H721.088a17.066667 17.066667 0 0 0-17.066667 17.066667z" fill="#000" p-id="3642"></path></svg>
-                        <svg t="1747898210111" @click="closeDialog(true)" style="cursor: pointer;" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="4634" width="24" height="24"><path d="M512 977.454545a462.289455 462.289455 0 0 1-329.122909-136.331636C1.442909 659.642182 1.442909 364.311273 182.877091 182.877091 270.754909 94.952727 387.630545 46.545455 512 46.545455s241.198545 48.407273 329.169455 136.331636c181.387636 181.434182 181.387636 476.765091 0 658.245818A462.568727 462.568727 0 0 1 512 977.454545z m0-861.090909a393.029818 393.029818 0 0 0-279.784727 115.898182c-154.205091 154.251636-154.205091 405.271273 0 559.522909A393.309091 393.309091 0 0 0 512 907.636364a393.309091 393.309091 0 0 0 279.784727-115.851637c154.205091-154.251636 154.205091-405.271273 0-559.522909A393.076364 393.076364 0 0 0 512 116.363636z m176.872727 572.509091a34.909091 34.909091 0 0 0 0-49.384727l-304.407272-304.407273A34.909091 34.909091 0 1 0 335.080727 384.465455l304.407273 304.407272a34.816 34.816 0 0 0 49.384727 0z m-304.407272 0l304.407272-304.407272a34.909091 34.909091 0 1 0-49.384727-49.384728l-304.407273 304.407273A34.909091 34.909091 0 1 0 384.465455 688.872727z" fill="#000" p-id="4635"></path></svg>
-                    </div>
-                </div>
+    <el-dialog v-loading="loadingFile" :title="fileObj.name" :visible.sync="perviewFile" width="70vw" :show-close="false" v-dialogDrag class="aboutDia">
+      <div slot="title" class="dialog-title">
+        <div class="title-text">{{ fileObj.name || '' }}</div>
+        <div class="title_icon">
+          <svg t="1747898183406" class="icon" @click="lessenDialog(true)" style="cursor: pointer;" viewBox="0 0 1024 1024" version="1.1"
+            xmlns="http://www.w3.org/2000/svg" p-id="3641" width="24" height="24">
+            <path
+              d="M319.978667 304.622933V173.085867c-0.085333-23.633067 6.0672-43.204267 29.678933-43.2896h0.196267c23.748267 0.029867 34.082133 19.626667 34.146133 43.392v170.624a41.7536 41.7536 0 0 1-41.9584 41.984H171.003733c-23.739733-0.029867-42.973867-10.752-43.003733-34.5088-0.029867-23.633067 19.089067-29.568 42.7008-29.597867H302.912a17.066667 17.066667 0 0 0 17.066667-17.066667z m0 418.346667a17.066667 17.066667 0 0 0-17.066667-17.066667H170.7008c-23.611733-0.0256-42.730667-5.960533-42.7008-29.5936 0.029867-23.761067 19.264-34.478933 43.003733-34.513066H342.208a41.7536 41.7536 0 0 1 41.792 41.984v170.628266c-0.064 23.765333-10.397867 43.362133-34.146133 43.392h-0.196267c-23.611733-0.085333-29.76-19.6608-29.678933-43.2896v-131.541333z m384.042666-418.346667a17.066667 17.066667 0 0 0 17.066667 17.066667H853.2992c23.611733 0.029867 42.730667 5.9648 42.7008 29.597867-0.029867 23.7568-19.264 34.478933-43.003733 34.5088H681.792a41.7536 41.7536 0 0 1-41.792-41.984v-170.624c0.064-23.765333 10.397867-43.362133 34.146133-43.392h0.196267c23.611733 0.085333 29.76 19.656533 29.678933 43.2896v131.541333z m0 418.346667v131.541333c0.085333 23.6288-6.0672 43.204267-29.678933 43.285334h-0.196267c-23.748267-0.0256-34.082133-19.618133-34.146133-43.387734v-170.624a41.7536 41.7536 0 0 1 41.9584-41.984h171.037867c23.739733 0.029867 42.973867 10.752 43.003733 34.5088 0.029867 23.633067-19.089067 29.568-42.7008 29.597867H721.088a17.066667 17.066667 0 0 0-17.066667 17.066667z"
+              fill="#000" p-id="3642"></path>
+          </svg>
+          <svg t="1747898210111" @click="closeDialog(true)" style="cursor: pointer;" class="icon" viewBox="0 0 1024 1024" version="1.1"
+            xmlns="http://www.w3.org/2000/svg" p-id="4634" width="24" height="24">
+            <path
+              d="M512 977.454545a462.289455 462.289455 0 0 1-329.122909-136.331636C1.442909 659.642182 1.442909 364.311273 182.877091 182.877091 270.754909 94.952727 387.630545 46.545455 512 46.545455s241.198545 48.407273 329.169455 136.331636c181.387636 181.434182 181.387636 476.765091 0 658.245818A462.568727 462.568727 0 0 1 512 977.454545z m0-861.090909a393.029818 393.029818 0 0 0-279.784727 115.898182c-154.205091 154.251636-154.205091 405.271273 0 559.522909A393.309091 393.309091 0 0 0 512 907.636364a393.309091 393.309091 0 0 0 279.784727-115.851637c154.205091-154.251636 154.205091-405.271273 0-559.522909A393.076364 393.076364 0 0 0 512 116.363636z m176.872727 572.509091a34.909091 34.909091 0 0 0 0-49.384727l-304.407272-304.407273A34.909091 34.909091 0 1 0 335.080727 384.465455l304.407273 304.407272a34.816 34.816 0 0 0 49.384727 0z m-304.407272 0l304.407272-304.407272a34.909091 34.909091 0 1 0-49.384727-49.384728l-304.407273 304.407273A34.909091 34.909091 0 1 0 384.465455 688.872727z"
+              fill="#000" p-id="4635"></path>
+          </svg>
+        </div>
+      </div>
       <div style="text-align: center;margin-bottom: 10px;">
-
 
         <el-button type="primary" @click="downloadFn" v-if="fileUrl.split('.')[1] != 'pdf'">
           下载
@@ -385,23 +378,15 @@
           pageTotalNum }}
         </div> -->
       </div>
-      <div :style="{ height: '100%', overflow: 'auto' }" @scroll="handleScroll" ref="scrollContainer"
-        v-loading="loadingFile">
-        <vue-office-docx id="print-hz" ref="wordContent" v-if="['docx', 'doc'].includes(fileUrl.split('.')[1])"
-          :src="fileUrl" style="height: auto;" />
-        <vue-office-excel id="print-hz" v-if="fileUrl.split('.')[1] == 'xlsx' || fileUrl.split('.')[1] == 'xls'"
-          :src="fileUrl" style="height: 100%;" />
+      <div :style="{ height: '100%', overflow: 'auto' }" @scroll="handleScroll" ref="scrollContainer" v-loading="loadingFile">
+        <vue-office-docx id="print-hz" ref="wordContent" v-if="['docx', 'doc'].includes(fileUrl.split('.')[1])" :src="fileUrl" style="height: auto;" />
+        <vue-office-excel id="print-hz" v-if="fileUrl.split('.')[1] == 'xlsx' || fileUrl.split('.')[1] == 'xls'" :src="fileUrl" style="height: 100%;" />
         <!-- <pdf ref="pdf" id="print-hz" v-if="fileUrl.split('.')[1] == 'pdf'" v-for="(i, index) in pageTotalNum" :page="i"
           :key="i" :rotate="pageRotate" :src="fileUrl" :style="{ transform: `scale(${pdfscale})` }">
         </pdf> -->
-        <iframe
-            :src="fileUrl"
-            v-if="fileUrl.split('.')[1] == 'pdf'"
-            style="width: 100%;height: 100%;"
-        >
-              </iframe>
-        <div v-if="['jpg', 'jpeg', 'png'].includes(fileUrl.split('.')[1])"
-          style="display: flex;justify-content: center;align-items: center;">
+        <iframe :src="fileUrl" v-if="fileUrl.split('.')[1] == 'pdf'" style="width: 100%;height: 100%;">
+        </iframe>
+        <div v-if="['jpg', 'jpeg', 'png'].includes(fileUrl.split('.')[1])" style="display: flex;justify-content: center;align-items: center;">
           <el-image style="width: 400px; height: 400px;" :src="fileUrl" :preview-src-list="[fileUrl]">
           </el-image>
         </div>
@@ -650,6 +635,11 @@ export default {
           label: '施工单位资质证书',
           key: 'zzzs'
         },
+        {
+          label: '其他',
+          key: 'lx_qt',
+        },
+
 
         // 评审阶段的材料
         {
@@ -692,6 +682,11 @@ export default {
           isReview: true,
 
         },
+        {
+          label: '其他',
+          key: 'ps_qt',
+          isReview: true,
+        },
       ],
       // 提交历史记录弹窗
       detailsDialog: false,
@@ -733,16 +728,54 @@ export default {
     this.getData()
   },
   methods: {
-        ...mapMutations(['setIsperviewFile', 'setIsfileName', 'setIsfileUrl', 'setIsShow']),
-        closeDialog(){
-                this.perviewFile = false
-        },
-        lessenDialog(){
-                this.setIsfileName(this.fileObj.name)
-                this.setIsfileUrl(this.fileUrl)
-                this.setIsShow(true)
-                this.closeDialog()
-        },
+    ...mapMutations(['setIsperviewFile', 'setIsfileName', 'setIsfileUrl', 'setIsShow']),
+    closeDialog() {
+      this.perviewFile = false
+    },
+    lessenDialog() {
+      this.setIsfileName(this.fileObj.name)
+      this.setIsfileUrl(this.fileUrl)
+      this.setIsShow(true)
+      this.closeDialog()
+    },
+    mergeCellsMethod({ row, column, rowIndex, columnIndex, data }) {
+      if (!data || data.length <= 1) return null;
+      if (column.title === '材料类型') {
+        // 获取当前行的材料类型
+        const currentType = row.label || (row.fileType ? '行政许可决定书' : '');
+        
+        // 检查是否是当前连续相同类型的第一行
+        let isFirstRow = true;
+        if (rowIndex > 0) {
+          const prevType = data[rowIndex - 1].label || (data[rowIndex - 1].fileType ? '行政许可决定书' : '');
+          if (prevType === currentType) {
+            isFirstRow = false;
+          }
+        }
+        
+        if (isFirstRow) {
+          // 计算当前类型连续出现的次数
+          let rowspan = 1;
+          // 向下查找相同类型的行
+          for (let i = rowIndex + 1; i < data.length; i++) {
+            const nextType = data[i].label || (data[i].fileType ? '行政许可决定书' : '');
+            if (nextType === currentType) {
+              rowspan++;
+            } else {
+              break;
+            }
+          }
+          // 如果连续多行相同，则设置合并
+          if (rowspan > 1) {
+            return { rowspan, colspan: 1 };
+          }
+        } else {
+          // 不是第一行，隐藏当前单元格
+          return { rowspan: 0, colspan: 0 };
+        }
+      }
+      return null; // 其他列不合并
+    },
 
     // 阶段材料点击
     clickTab(e) {
@@ -757,6 +790,7 @@ export default {
 
       // 需要判断是立项阶段还是评审阶段的审核
       this.currentDoc(e.phaseType).map(t => {
+
         if (doc[t.key] && doc[t.key].length > 0) {
           doc[t.key].map(item => {
             item.label = t.label
@@ -764,6 +798,7 @@ export default {
           })
           this.attachDocList = this.attachDocList.concat(doc[t.key])
         } else {
+          if (t.key.indexOf('_qt') != -1) { return; }
           this.attachDocList.push({
             label: t.label,
             key: t.key
@@ -803,6 +838,7 @@ export default {
 
     // 评审审核阶段的材料上传记录查看
     async handleDetail(row) {
+      this.recordData=[];
       this.detailsDialog = true
       this.recordTitle = row.label
       if (!row.rid) {
@@ -814,9 +850,11 @@ export default {
       }
 
 
+
       this.loading = true
-      let { rows } = await attachList(param)
-      this.recordData = rows
+      // let { rows } = await attachList(param)
+      //this.recordData = rows
+      this.recordData =[row];
       this.loading = false
 
 
@@ -1058,6 +1096,7 @@ export default {
 
       // 需要判断是立项阶段还是评审阶段的审核
       this.currentDoc(res.data.phaseType).map(t => {
+
         if (doc && doc[t.key] && doc[t.key].length > 0) {
           doc[t.key].map(item => {
             item.label = t.label
@@ -1065,6 +1104,7 @@ export default {
           })
           this.attachDocList = this.attachDocList.concat(doc[t.key])
         } else {
+          if (t.key.indexOf('_qt') != -1) { return; }
           this.attachDocList.push({
             label: t.label,
             key: t.key
@@ -1081,19 +1121,89 @@ export default {
       //   this.attachDocList = this.attachDocList.concat(this.detailInfo.attachList)
       // }
 
-      if (res.data.phaseType==1 || res.data.phaseType==2) {
-        let attachList = res.data.phaseType == 1? res.data.lxAttachList : res.data.psAttachList
-        
-        let rid = res.data.phaseType == 1? 'lx' : 'ps'
-        attachList?.map(t=>{
+
+
+      if (res.data.phaseType == 1 || res.data.phaseType == 2) {
+        let attachList = res.data.phaseType == 1 ? res.data.lxAttachList : res.data.psAttachList
+        let rid = res.data.phaseType == 1 ? 'lx' : 'ps'
+        attachList?.map(t => {
           t.label = '其他'
-          t.key = rid +'_qt'
+          t.key = rid + '_qt'
           this.attachDocList.push(t)
         })
       }
 
+      // if (res.data.phaseType == 2) {
+      //   if (res.data.lxAttachList && res.data.lxAttachList.length) {
+      //     console.log(777)
+      //     res.data.doc.lx_qt = []
+      //     res.data.lxAttachList.map(t => {
+      //       t.label = '其他'
+      //       t.key = 'lx_qt'
+      //       res.data.doc.lx_qt.push(t)
+      //     })
+
+      //   } else {
+      //     console.log(12345)
+
+      //   }
+
+
+      // }
+
+
+      if (res.data.phaseType == 3 || res.data.phaseType == 2) {
+        if (res.data.psAttachList && res.data.psAttachList.length) {
+          res.data.doc.ps_qt = []
+          res.data.psAttachList.map(t => {
+            t.label = '其他'
+            t.key = 'ps_qt'
+            res.data.doc.ps_qt.push(t)
+          })
+
+
+        }
+        if (res.data.lxAttachList && res.data.lxAttachList.length) {
+          res.data.doc.lx_qt = []
+          res.data.lxAttachList.map(t => {
+            t.label = '其他'
+            t.key = 'lx_qt'
+            res.data.doc.lx_qt.push(t)
+          })
+
+
+        }
+
+
+      }
+
+
+  // if (res.data.phaseType == 3){
+  //   this.mergeCellsMethod()
+  // }
+      
+
+      if (res.data.licenseList && res.data.licenseList.length) {
+        let licenseList = []
+        res.data.licenseList.forEach(element => {
+          if (element.licenseAttachList) {
+            element.licenseAttachList.forEach(item => {
+              licenseList.push({ ...element, licenseAttachList: [item] })
+            })
+          }
+
+        });
+
+        this.licenseList = licenseList
+      } else {
+        this.licenseList = res.data.licenseList
+      }
+
+
+      
+
       // 许可列表
-      this.licenseList = res.data.licenseList
+
       // console.log(this.licenseList);
 
 
@@ -1231,10 +1341,10 @@ export default {
       // 关闭输出流
       newWin.document.close()
     },
-    async handleDown(data,type) {
-      if(type == 'licenseAttachList'){
-        this.downloadGet(`/roadProducts/attach/download/count/${data.license}`, data.licenseAttachList[0]?data.licenseAttachList[0].fileName:'文件')
-      }else{
+    async handleDown(data, type) {
+      if (type == 'licenseAttachList') {
+        this.downloadGet(`/roadProducts/attach/download/count/${data.license}`, data.licenseAttachList && data.licenseAttachList[0] ? data.licenseAttachList[0].fileName : '文件')
+      } else {
         this.downloadGet(`/roadProducts/attach/download/count/${data.id}`, data.fileName)
       }
       this.$set(data, 'downloadCount', Number(data.downloadCount) + 1)
@@ -1277,8 +1387,6 @@ export default {
 
 .process_orders_dialog ::v-deep .el-form-item {
   margin-bottom: 15px;
-
-
 }
 
 .process_orders_dialog ::v-deep .el-form-item__label-wrap {
@@ -1289,8 +1397,6 @@ export default {
   margin-left: 102px !important;
 }
 
-
-
 .title {
   font-size: 14px;
   font-weight: bold;
@@ -1298,7 +1404,7 @@ export default {
   min-width: 108px;
   max-width: 150px;
   height: 32px;
-  background: #E1F1FF;
+  background: #e1f1ff;
   border-radius: 4px;
   border-bottom-right-radius: 30px;
   text-align: center;
@@ -1308,10 +1414,10 @@ export default {
 
   &::before {
     display: block;
-    content: '';
+    content: "";
     width: 3px;
     height: 14px;
-    background: #349DFF;
+    background: #349dff;
     border-radius: 1px;
     position: absolute;
     left: 0;
@@ -1320,11 +1426,9 @@ export default {
   }
 }
 
-
-
 .audit-records,
 .fallback-info {
-  background: #FFFFFF;
+  background: #ffffff;
   box-shadow: 1px 1px 8px 0px rgba(0, 0, 0, 0.1);
   border-radius: 4px;
   margin-top: 20px;
@@ -1361,7 +1465,7 @@ export default {
 
 .com_details,
 .compensation-expenses {
-  background: #FFFFFF;
+  background: #ffffff;
   box-shadow: 1px 1px 8px 0px rgba(0, 0, 0, 0.1);
   border-radius: 4px;
 
@@ -1415,7 +1519,7 @@ export default {
 }
 
 .progress {
-  background: #FFFFFF;
+  background: #ffffff;
   box-shadow: 1px 1px 8px 0px rgba(0, 0, 0, 0.1);
   border-radius: 4px;
   margin-top: 20px;
@@ -1427,7 +1531,7 @@ export default {
 }
 
 .materials {
-  background: #FFFFFF;
+  background: #ffffff;
   box-shadow: 1px 1px 8px 0px rgba(0, 0, 0, 0.1);
   border-radius: 4px;
   margin-top: 18px;
@@ -1451,7 +1555,7 @@ export default {
 
       &::before {
         display: inline-block;
-        content: '';
+        content: "";
         width: 95%;
         height: 2px;
         background-color: #ccc;
@@ -1467,9 +1571,6 @@ export default {
         }
       }
 
-
-
-
       &.active_tab {
         color: #2a82f0;
         border-color: #2a82f0;
@@ -1478,8 +1579,6 @@ export default {
           background-color: #2a82f0;
         }
       }
-
-
     }
   }
 
@@ -1497,7 +1596,7 @@ export default {
 
 .result {
   margin-top: 19px;
-  background: #FFFFFF;
+  background: #ffffff;
   box-shadow: 1px 1px 8px 0px rgba(0, 0, 0, 0.1);
   border-radius: 4px;
 
@@ -1545,32 +1644,30 @@ export default {
   text-align: center;
 }
 
-.dialog-title{
+.dialog-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  .title-text {
+    color: #000;
+    font-weight: 700;
+    font-size: 16px;
+  }
+  .title_icon {
+    width: 5%;
     display: flex;
-    align-items: center;
     justify-content: space-between;
-    height: 100%;
-    .title-text{
-        color: #000;
-        font-weight: 700;
-        font-size: 16px;
-    }
-    .title_icon{
-        width: 5%;
-        display: flex;
-        justify-content: space-between;
-        align-items:center;
-    }
+    align-items: center;
+  }
 }
 .message_dialog ::v-deep.el-dialog .el-dialog__header {
-    border-bottom: 1px solid #ccc;
+  border-bottom: 1px solid #ccc;
 }
 
-
-
-::v-deep .el-dialog__body { 
-    padding-top: 10px !important;
-    padding-bottom: 0px !important;
-    height: 80vh;
+::v-deep .el-dialog__body {
+  padding-top: 10px !important;
+  padding-bottom: 0px !important;
+  height: 80vh;
 }
 </style>

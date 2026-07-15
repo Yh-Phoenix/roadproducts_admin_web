@@ -29,17 +29,17 @@
               v-if="checkValue == 'CUSTOM'"
               style="width: 150px; margin-right: 8px"
               v-model="startTime"
-              type="datetime"
+              :type="timeType==1?'date':'datetime'"
               placeholder="开始日期"
-              value-format="yyyy-MM-dd HH:mm:ss"
+              :value-format="timeType==1?'yyyy-MM-dd':'yyyy-MM-dd HH:mm:ss'"
             ></el-date-picker>
             <el-date-picker
               v-if="checkValue == 'CUSTOM'"
               style="width: 150px; margin-right: 8px"
               v-model="endTime"
-              type="datetime"
+              :type="timeType==1?'date':'datetime'"
               placeholder="结束日期"
-              value-format="yyyy-MM-dd HH:mm:ss"
+            :value-format="timeType==1?'yyyy-MM-dd':'yyyy-MM-dd HH:mm:ss'"
             ></el-date-picker>
 
             <!-- 月份选择 -->
@@ -155,7 +155,7 @@ export default {
       yearOptions: [],
     };
   },
-  props: ["Datetimerange"],
+  props: ["Datetimerange",'timeType'],
   methods: {
     checkValuehandle(item) {
       this.checkValue = item.value;
@@ -194,8 +194,14 @@ export default {
         }
       } else if (this.checkValue == "CUSTOM") {
         // 自定义
-        params.startTime = this.startTime;
+        if(this.timeType==1){
+ params.startTime = this.startTime+' 00:00:00';
+        params.endTime = this.endTime+' 23:59:59';
+        }else{
+ params.startTime = this.startTime;
         params.endTime = this.endTime;
+        }
+       
       }
       console.log("params", params);
       this.$emit("parentQueryFn", params);

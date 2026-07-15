@@ -17,11 +17,11 @@
                 <el-col :span="radio == 'CUSTOM' ? 11:14">
                     <el-form-item>
 
-                        <el-date-picker style="width: 150px;margin-right: 8px;" :disabled="radio == 'CUSTOM' ? false : true"
-                            v-model="startTime" type="datetime" placeholder="开始日期">
+                        <el-date-picker style="width: 150px;margin-right: 8px;" :disabled="radio == 'CUSTOM' ? false : true"     
+                            v-model="startTime" :type="timeType==1?'date':'datetime'" placeholder="开始日期">
                         </el-date-picker>
-                        <el-date-picker style="width: 150px;margin-right: 8px;" :disabled="radio == 'CUSTOM' ? false : true"
-                            v-model="endTime" type="datetime" placeholder="结束日期">
+                        <el-date-picker style="width: 150px;margin-right: 8px;" :disabled="radio == 'CUSTOM' ? false : true"     
+                            v-model="endTime" :type="timeType==1?'date':'datetime'" placeholder="结束日期">
                         </el-date-picker>
                         <el-date-picker
                                     style="width: 130px;"
@@ -84,7 +84,7 @@ export default {
             radio: 'MONTH'
         };
     },
-    props: ['Datetimerange'],
+    props: ['Datetimerange','timeType'],
     methods: {
         changeRadio(e){
            this.formInline.statDateStr = null
@@ -110,12 +110,16 @@ export default {
             // console.log(this.startTime);
             // console.log(this.formInline.date);
             // console.log(moment(this.formInline.date[0]).format('YYYY-MM-DD'));
+
+            let formatDate=this.timeType==1?'YYYY-MM-DD':'YYYY-MM-DD HH:mm:ss'
+
+           
             if (this.radio == 'CUSTOM' && !this.Datetimerange) {
                 if (this.formInline.date && this.formInline.date.length > 0) {
                     this.$emit('parentQueryFn', {
                         timeType: 'CUSTOM',
-                        startTime: this.formInline.date[0] ? moment(this.formInline.date[0]).format('YYYY-MM-DD HH:mm:ss') : '',
-                        endTime: this.formInline.date[1] ? moment(this.formInline.date[1]).format('YYYY-MM-DD HH:mm:ss') : ''
+                        startTime: this.formInline.date[0] ? moment(this.formInline.date[0]).format(formatDate) : '',
+                        endTime: this.formInline.date[1] ? moment(this.formInline.date[1]).format(formatDate) : ''
                     })
                 } else {
                     this.$emit('parentQueryFn', {
@@ -126,8 +130,8 @@ export default {
                 if (this.formInline.date && this.formInline.date.length > 0) {
                     this.$emit('parentQueryFn', {
                         timeType: 'CUSTOM',
-                        startTime: this.formInline.date[0] ? moment(this.formInline.date[0]).format('YYYY-MM-DD HH:mm:ss') : '',
-                        endTime: this.formInline.date[1] ? moment(this.formInline.date[1]).format('YYYY-MM-DD HH:mm:ss') : ''
+                        startTime: this.formInline.date[0] ? moment(this.formInline.date[0]).format(formatDate) : '',
+                        endTime: this.formInline.date[1] ? moment(this.formInline.date[1]).format(formatDate) : ''
                     })
                 } else {
                     this.$emit('parentQueryFn', {

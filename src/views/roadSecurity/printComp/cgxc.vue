@@ -54,8 +54,7 @@
             <td colspan="5">{{ detailInfo.childList[0].remark ||''}}</td>
           </tr>
           <tr>
-            <td :rowspan="[0, 2, '0', '2'].includes(detailInfo.patrolType) ? 10 : patrolTypeList.length + 1"
-              class="font_bold ">
+            <td :rowspan="[0, 2, '0', '2'].includes(detailInfo.patrolType) ? 10 : patrolTypeList.length + 1" class="font_bold ">
               <div class="col_text">
                 <span>巡</span>
                 <span>查</span>
@@ -80,22 +79,48 @@
           </tr>
 
           <!-- 常规巡查的类型 -->
-          <tr v-for="t in dict.type.patrol_type_v1" :key="t.value"
-            v-show="detailInfo.patrolType == 0 && t.label != '天气'">
+          <tr v-for="t in dict.type.patrol_type_v1" :key="t.value" v-show="detailInfo.patrolType == 0 && t.label != '天气'">
             <td class="font_bold ">{{ t.label }}</td>
             <!-- 交通事故对应的是小程序的事故  要单独处理 -->
-            <td v-if="t.label != '交通事故' && t.label != '天气'" colspan="4" class="text_left"
-              style="white-space: pre-line;">
+            <td v-if="t.label != '交通事故' && t.label != '天气'" colspan="4" class="text_left" style="white-space: pre-line;">
               <!-- {{ detailInfo.nodeList &&
       (detailInfo.nodeList.find(item =>
         item.patrolType == t.value)) ?
       detailInfo.nodeList.find(item => item.patrolType == t.value).patrolAnomalyDesc : '正常' }} -->
               {{ setCgNodeList(detailInfo.nodeList, t.value).map(t => t.patrolAnomalyDesc).join('\n') || '正常' }}
+
+              <template v-if="t.label != '施工作业' && t.label != '天气'&&detailInfo.nodeList">
+                <el-image v-for="(item, index) in setCgImgList(detailInfo.nodeList, t.value)" :key="index" style="width: 70px; height: 70px;margin: 0 8px;"
+                  :src="src + item.fileUrl" :preview-src-list="[...(src + item.fileUrl)]">
+                </el-image>
+              </template>
+              <template v-if="t.label == '施工作业'&&detailInfo.nodeList">
+                <p>处理前照片</p>
+                <p v-if="setCgImgList(detailInfo.nodeList, t.value)&&setCgImgList(detailInfo.nodeList, t.value).length&&setCgImgList(detailInfo.nodeList, t.value).filter(t => t.remark == 'before').length">
+                  <el-image v-for="(item, index) in setCgImgList(detailInfo.nodeList, t.value).filter(t => t.remark == 'before')" :key="index"
+                    style="width: 70px; height: 70px;margin: 0 8px;" :src="src + item.fileUrl" :preview-src-list="[...(src + item.fileUrl)]">
+                  </el-image>
+                </p>
+                <p v-else>无</p>
+                <p>处理后照片</p>
+                <p v-if="setCgImgList(detailInfo.nodeList, t.value)&&setCgImgList(detailInfo.nodeList, t.value).length&&setCgImgList(detailInfo.nodeList, t.value).filter(t => t.remark == 'after').length">
+                  <el-image v-for="(item, index) in setCgImgList(detailInfo.nodeList, t.value).filter(t => t.remark == 'after')" :key="index"
+                    style="width: 70px; height: 70px;margin: 0 8px;" :src="src + item.fileUrl" :preview-src-list="[...(src + item.fileUrl)]">
+                  </el-image>
+                </p>
+                <p v-else>无</p>
+              </template>
             </td>
+
+            <!-- <td v-if="t.label == '施工作业' " colspan="4" class="text_left" style="white-space: pre-line;">
+           
+              {{ setCgNodeList(detailInfo.nodeList, t.value).map(t => t.patrolAnomalyDesc).join('\n') || '正常' }}
+            </td> -->
 
             <td v-if="t.label == '交通事故'" colspan="4" class="text_left">
               {{ detailInfo.nodeList && (detailInfo.nodeList.find(item => item.patrolType == t.value)) ?
       detailInfo.nodeList.filter(item => item.patrolType == t.value).map(item => item.patrolAnomalyDesc).join('\n ')  : '正常' }}
+
             </td>
 
           </tr>
@@ -106,13 +131,129 @@
             <td colspan="4" class="text_left">{{ detailInfo.nodeList && detailInfo.nodeList.find(item =>
       item.structureType == t.value) ?
       detailInfo.nodeList.find(item => item.structureType == t.value).patrolAnomalyDesc :
-      hasArr.includes(t.label) ? '无' : '正常' }}</td>
+      hasArr.includes(t.label) ? '无' : '正常' }}
+
+              <template v-if="t.label != '施工作业' && t.label != '天气'&&detailInfo.nodeList">
+                <el-image v-for="(item, index) in setCgImgList(detailInfo.nodeList, t.value)" :key="index" style="width: 70px; height: 70px;margin: 0 8px;"
+                  :src="src + item.fileUrl" :preview-src-list="[...(src + item.fileUrl)]">
+                </el-image>
+              </template>
+              <template v-if="t.label == '施工作业'&&detailInfo.nodeList">
+                <p>处理前照片</p>
+                <p v-if="setCgImgList(detailInfo.nodeList, t.value)&&setCgImgList(detailInfo.nodeList, t.value).length&&setCgImgList(detailInfo.nodeList, t.value).filter(t => t.remark == 'before').length">
+                  <el-image v-for="(item, index) in setCgImgList(detailInfo.nodeList, t.value).filter(t => t.remark == 'before')" :key="index"
+                    style="width: 70px; height: 70px;margin: 0 8px;" :src="src + item.fileUrl" :preview-src-list="[...(src + item.fileUrl)]">
+                  </el-image>
+                </p>
+                <p v-else>无</p>
+                <p>处理后照片</p>
+                <p v-if="setCgImgList(detailInfo.nodeList, t.value)&&setCgImgList(detailInfo.nodeList, t.value).length&&setCgImgList(detailInfo.nodeList, t.value).filter(t => t.remark == 'after').length">
+                  <el-image v-for="(item, index) in setCgImgList(detailInfo.nodeList, t.value).filter(t => t.remark == 'after')" :key="index"
+                    style="width: 70px; height: 70px;margin: 0 8px;" :src="src + item.fileUrl" :preview-src-list="[...(src + item.fileUrl)]">
+                  </el-image>
+                </p>
+                <p v-else>无</p>
+              </template>
+
+            </td>
           </tr>
 
           <!-- 调度机动巡查 -->
           <tr v-for="t in 9" :key="t + new Date()">
 
           </tr>
+
+          <template v-if="conserseList && conserseList.length > 0">
+            <template v-for="(item) in conserseList">
+              <tr>
+                <td rowspan="12" class="font_bold ">
+                  <div class="col_text">
+                    <span>养</span>
+                    <span>护</span>
+                    <span>巡</span>
+                    <span>查</span>
+                  </div>
+
+                </td>
+              </tr>
+
+              <tr>
+                <td class="font_bold">问题大类</td>
+                <td colspan="4" class="text_left" style="white-space: pre-line;">{{ (item.inspectionIssues&&item.inspectionIssues.problemCategoryName) || ' ' }}
+                </td>
+              </tr>
+              <tr>
+                <td class="font_bold">时间</td>
+                <td colspan="4" class="text_left" style="white-space: pre-line;">{{ item.time || ' ' }}
+                </td>
+              </tr>
+              <tr>
+                <td class="font_bold">方向</td>
+                <td colspan="4" class="text_left" style="white-space: pre-line;"> {{ item.inspectionIssues.direction == 1 ? '上行' : item.inspectionIssues.direction ==
+                  2 ? '下行' :item.inspectionIssues.direction == 3?'双向':'' }}
+                </td>
+              </tr>
+              <tr>
+                <td class="font_bold">桩号</td>
+                <td colspan="4" class="text_left" style="white-space: pre-line;">
+                  <div v-if="item.mileageLocationType == 0">
+                    {{ item.rampCode || '' }}{{ item.startZh || '' }}
+                  </div>
+                  <div v-else-if="item.mileageLocationType == 1">
+                    <div>
+                      起点桩号:<span>{{ item.rampCode || '' }}{{ item.startZh || '' }}</span>
+                    </div>
+                    <div>
+                      终点桩号:<span>{{ item.rampCode || '' }}{{ item.endZh || '' }}</span>
+                    </div>
+                  </div>
+                  <div v-else-if="item.mileageLocationType == 2">
+                    {{ item.mileageDesc || '无桩号' }}
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="font_bold">问题名称</td>
+                <td colspan="4" class="text_left" style="white-space: pre-line;">{{ (item.inspectionIssues&&item.inspectionIssues.problemName) || ' '}}
+                </td>
+              </tr>
+              <tr>
+                <td class="font_bold">问题描述</td>
+                <td colspan="4" class="text_left" style="white-space: pre-line;">{{ (item.inspectionIssues&&item.inspectionIssues.contentOrCompute) || ' ' }}
+                </td>
+              </tr>
+              <tr>
+                <td class="font_bold">问题数量</td>
+                <td colspan="4" class="text_left" style="white-space: pre-line;">{{ (item.inspectionIssues&&item.inspectionIssues.problemCount) || ' ' }}
+                </td>
+              </tr>
+              <tr>
+                <td class="font_bold">养护工区</td>
+                <td colspan="4" class="text_left" style="white-space: pre-line;">{{ (item.inspectionIssues&&item.inspectionIssues.areaName) || ' ' }}
+                </td>
+              </tr>
+              <tr>
+                <td class="font_bold">问题程度</td>
+                <td colspan="4" class="text_left" style="white-space: pre-line;">{{ item.inspectionIssues.disposeDegree == 1 ? '轻' : item.inspectionIssues.disposeDegree ==
+                  2 ? '中' : item.inspectionIssues.disposeDegree == 3?'重':'' }}
+                </td>
+              </tr>
+              <tr>
+                <td class="font_bold">问题照片</td>
+                <td colspan="4" class="text_left" style="white-space: pre-line;">
+                  <el-image v-for="(opt, i) in item.inspectionIssues.problemPicList" :key="i" style="width: 70px; height: 70px;margin: 0 8px;"
+                    :src="src + opt.fileUrl" :preview-src-list="[...(src + opt.fileUrl)]">
+                  </el-image>
+                </td>
+              </tr>
+              <tr>
+                <td class="font_bold">处理状态</td>
+                <td colspan="4" class="text_left" style="white-space: pre-line;"> {{ item.processingStatus == 0 ? '无' : item.processingStatus == 1 ? '开始实施' : item.processingStatus
+                  ==2?'已完工':item.processingStatus==3?'已验收':'' }}
+                </td>
+              </tr>
+            </template>
+          </template>
 
           <tr v-if="detailInfo.patrolType != 0">
             <td class="font_bold">车辆情况</td>
@@ -127,11 +268,8 @@
             </td>
           </tr>
 
-
         </table>
       </div>
-
-
 
     </div>
   </div>
@@ -153,6 +291,8 @@ export default {
 
   data() {
     return {
+      conserseList: [],
+      src: process.env.VUE_APP_BASE_API,
       print: {
         id: "printWrap",
         popTitle: "", // 打印配置页上方标题
@@ -191,9 +331,9 @@ export default {
       let time = moment(this.detailInfo.patrolDate).format('YYMMDD')
       // 第几个工单  用时间去切割开  例："XCSTCS102892024061301".split('20240613') 得到 ['XCSTCS10289', '01']
       let num = this.detailInfo?.businessId?.split(moment(this.detailInfo.patrolDate).format('YYYYMMDD'))[1]
-      let type =this.detailInfo?.patrolType==1?'JD':this.detailInfo?.patrolType==2?'ZX': this.detailInfo?.patrolType==3?'DD':'CG';
+      let type = this.detailInfo?.patrolType == 1 ? 'JD' : this.detailInfo?.patrolType == 2 ? 'ZX' : this.detailInfo?.patrolType == 3 ? 'DD' : 'CG';
 
-      let No = abbreviation + '-' +type+'-'+ this.detailInfo.orgId + '-' + time + num
+      let No = abbreviation + '-' + type + '-' + this.detailInfo.orgId + '-' + time + num
       return No
     },
 
@@ -204,7 +344,7 @@ export default {
         // 常规巡查
         case 0:
           arr = this.dict.type.patrol_type_v1
-          this.title = '路网运行保障日常巡查记录'
+          this.title = '路网运行保障常规巡查记录'
           break;
 
         // 专项巡查
@@ -215,7 +355,7 @@ export default {
 
         // 机动巡查
         case 1, 3:
-          this.title = '路网运行保障机动调度巡查记录'
+          this.title = '路网运行保障调度巡查记录'
           break;
 
 
@@ -239,20 +379,55 @@ export default {
     this.detailInfo = JSON.parse(JSON.stringify(this.dataInfo))
 
 
+
+    let patrolType = this.detailInfo?.patrolType
+    switch (patrolType) {
+      // 常规巡查
+      case 0:
+        this.title = '路网运行保障常规巡查记录'
+        break;
+      case 1:
+        this.title = '路网运行保障机动巡查记录'
+        break;
+      // 专项巡查
+      case 2:
+        this.title = '路网运行保障专项巡查记录'
+        break;
+      // 机动巡查
+      case 1, 3:
+        this.title = '路网运行保障调度巡查记录'
+        break;
+      default:
+        break;
+    }
+
+
+
     if (this.detailInfo.childList?.[0]?.nodeList?.[0]) {
-      // let item = this.detailInfo.childList?.[0]?.nodeList?.[0]
-      // let locationDesc = item.mileageLocationType == 0 ? 'k' + item.locationKm + '+' + item.locationM + 'm' : item.mileageLocationType == 1 ? 'k' + item.locationKm + '+' + item.locationM + 'm' + '--k' + item.endLocationKm + '+' + item.endLocationM + 'm' : item.mileageDesc
+      let item = this.detailInfo.childList?.[0]?.nodeList?.[0]
+      let locationDesc = item.mileageLocationType == 0 ? 'k' + item.locationKm + '+' + item.locationM + 'm' : item.mileageLocationType == 1 ? 'k' + item.locationKm + '+' + item.locationM + 'm' + '--k' + item.endLocationKm + '+' + item.endLocationM + 'm' : item.mileageDesc
 
       // // 设置巡查路段
       // this.detailInfo.roadDescStr = locationDesc + (item.roadDirectionDesc || '') + '巡查'
       //  console.log(this.detailInfo.roadDescStr);
 
-     let locationDesc = this.setLocationDesc(this.detailInfo)
+
+      //  let locationDesc = this.setLocationDesc(this.detailInfo)
 
 
       // 设置巡查路段
-      this.detailInfo.roadDescStr = locationDesc + (this.detailInfo.patrolDirection || '') + '巡查'
+      this.detailInfo.roadDescStr = locationDesc + (this.detailInfo.patrolDirection || '') + '巡查';
+
     }
+
+    this.detailInfo.childList?.[0].nodeList?.forEach((item, index) => {
+      if (item.locationKm || item.locationM || item.endLocationKm || item.endLocationM) {
+        item.startZh = "K" + (item.locationKm || '0') + "+" + (item.locationM || '0');
+        item.endZh = "K" + (item.endLocationKm || '0') + "+" + (item.endLocationM || '0');
+      }
+
+
+    })
 
 
     // 外面的nodelist 也就是childList 里面的  但是拿出来用了
@@ -294,6 +469,15 @@ export default {
     if ([3, '3'].includes(this.detailInfo.patrolType)) {
       // 拼接调度巡查节点
       this.setNodeList2()
+    }
+
+    // 获取养护数据
+    if (this.detailInfo.childList[0].nodeList && this.detailInfo.childList[0].nodeList.length > 0) {
+      this.detailInfo.childList[0].nodeList.map((item) => {
+        if (item.eventType == 4) {
+          this.conserseList.push(item)
+        }
+      })
     }
 
 
@@ -367,6 +551,15 @@ export default {
       })
 
       return patrolTypeArr
+    },
+    setCgImgList(NodeArr = [], patrolType) {
+      let patrolTypeArr = []
+      NodeArr?.map(t => {
+        if (t.patrolType == patrolType) {
+          patrolTypeArr.push(t)
+        }
+      })
+      return patrolTypeArr[0]?.fileList
     },
 
     // 设置调度巡查节点
@@ -546,7 +739,6 @@ export default {
 
 <style scoped lang="scss">
 .cgxc {
-
   #printWrap {
     .content_info {
       width: 800px;
@@ -591,12 +783,10 @@ export default {
         }
       }
 
-
       .title {
         text-align: center;
         font-weight: bold;
         font-size: 18px;
-
       }
 
       .secondary_title {
@@ -620,13 +810,9 @@ export default {
           }
         }
       }
-
-
     }
   }
-
 }
-
 
 @media print {
   #printWrap {
@@ -647,7 +833,6 @@ export default {
       margin: 3mm;
       /* this affects the margin in the printer settings */
     }
-
 
     .content_info {
       width: 780px;
@@ -692,7 +877,6 @@ export default {
         }
       }
 
-
       .title {
         text-align: center;
         font-weight: bold;
@@ -720,8 +904,6 @@ export default {
           }
         }
       }
-
-
     }
   }
 }

@@ -23,12 +23,10 @@
               <span class="item_right">K{{ ruleForm.locationKm }}M{{ ruleForm.locationM }}</span>
             </div>
 
-
             <div class="order_info_item">
               <span class="item_left">位置类型：</span>
               <span class="item_right">{{ ruleForm.locationTypeDesc }}</span>
             </div>
-
 
           </div>
 
@@ -42,32 +40,28 @@
           <el-col :span="6">
             <el-form-item label="单位名称" prop="companyId">
               <el-select @change="companyChange" v-model="ruleForm.companyId" clearable placeholder="请选择运营公司">
-                <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
-                  :value="item.deptId"></el-option>
+                <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
               </el-select>
             </el-form-item>
           </el-col>
           <el-col :span="6">
             <el-form-item label="部门名称" prop="orgId">
-              <el-cascader v-if="!loading" v-model="ruleForm.orgId" popper-class="cascader" ref="cascader"
-                :key="cascaderKey" :options="orgList" @change="handleChange"
-                :props="{ value: 'id', checkStrictly: true, emitPath: false }" expand-trigger="hover"></el-cascader>
+              <el-cascader v-if="!loading" v-model="ruleForm.orgId" popper-class="cascader" ref="cascader" :key="cascaderKey" :options="orgList"
+                @change="handleChange" :props="{ value: 'id', checkStrictly: true, emitPath: false }" expand-trigger="hover"></el-cascader>
             </el-form-item>
           </el-col>
 
           <el-col :span="6">
             <el-form-item label="签发人" prop="signerId">
               <el-select v-model="ruleForm.signerId" clearable placeholder="请选择">
-                <el-option v-for="item in userInfoList" :key="item.userId" :label="item.nickName"
-                  :value="item.userId"></el-option>
+                <el-option v-for="item in userInfoList" :key="item.userId" :label="item.nickName" :value="item.userId"></el-option>
               </el-select>
             </el-form-item>
           </el-col>
 
           <el-col :span="6">
             <el-form-item label="签发时间" prop="qfrqTime">
-              <el-date-picker v-model="ruleForm.qfrqTime" type="datetime" value-format="yyyy-MM-dd HH:mm:ss"
-                placeholder="选择日期时间">
+              <el-date-picker v-model="ruleForm.qfrqTime" type="datetime" value-format="yyyy-MM-dd HH:mm:ss" placeholder="选择日期时间">
               </el-date-picker>
             </el-form-item>
           </el-col>
@@ -76,8 +70,7 @@
         <el-row>
           <el-col :span="6">
             <el-form-item label="巡查日期" prop="patrolDate">
-              <el-date-picker disabled @change="dateChange" v-model="ruleForm.patrolDate" value-format="yyyy-MM-dd" type="date"
-                placeholder="选择巡查日期">
+              <el-date-picker disabled @change="dateChange" v-model="ruleForm.patrolDate" value-format="yyyy-MM-dd" type="date" placeholder="选择巡查日期">
               </el-date-picker>
             </el-form-item>
           </el-col>
@@ -93,8 +86,7 @@
           <el-col :span="6">
             <el-form-item label="巡查人员" prop="patrolUserId">
               <el-select v-model="ruleForm.patrolUserId" multiple placeholder="请选择">
-                <el-option v-for="item in xcryList" :key="item.userId" :label="item.nickName"
-                  :value="item.userId"></el-option>
+                <el-option v-for="item in xcryList" :key="item.userId" :label="item.nickName" :value="item.userId"></el-option>
               </el-select>
             </el-form-item>
           </el-col>
@@ -107,28 +99,23 @@
 
           <el-col :span="6" v-if="ruleForm.patrolType != 3">
             <el-form-item label="签发次数" prop="signNum">
-              <el-select disabled @change="() => (this.ruleForm.patrolTimesName = [])" v-model="ruleForm.signNum"
-                placeholder="请选择">
-                <el-option v-for="item in qfcsList" :key="item.userId" :label="item.nickName"
-                  :value="item.userId"></el-option>
+              <el-select disabled @change="() => (this.ruleForm.patrolTimesName = [])" v-model="ruleForm.signNum" placeholder="请选择">
+                <el-option v-for="item in qfcsList" :key="item.userId" :label="item.nickName" :value="item.userId"></el-option>
               </el-select>
             </el-form-item>
           </el-col>
 
-     
-
           <el-col :span="6" v-if="ruleForm.patrolType != 3">
             <el-form-item label="巡查趟次名称" prop="patrolTimesName">
               <el-select disabled @change="setLentQfcs" v-model="ruleForm.patrolTimesName" multiple placeholder="请选择">
-                <el-option v-for="item in qfcsNameList" :key="item.userId" :label="item.nickName" :value="item.nickName"
-                  :disabled="item.disabled"></el-option>
+                <el-option v-for="item in qfcsNameList" :key="item.userId" :label="item.nickName" :value="item.nickName" :disabled="item.disabled"></el-option>
               </el-select>
             </el-form-item>
           </el-col>
 
           <el-col :span="12" v-if="ruleForm.patrolType == 0">
             <el-form-item label="注意事项" prop="inspectionPrecautions">
-              <el-input  type="textarea" style="width: 90%" v-model="ruleForm.inspectionPrecautions" ></el-input>
+              <el-input type="textarea" style="width: 90%" v-model="ruleForm.inspectionPrecautions"></el-input>
             </el-form-item>
           </el-col>
 
@@ -152,6 +139,11 @@
             </div>
           </el-col>
         </el-row>
+             <el-row> <el-col :span="12" >
+            <el-form-item label="注意事项" prop="inspectionPrecautions">
+              <el-input type="textarea" style="width: 90%" v-model="ruleForm.inspectionPrecautions" ></el-input>
+            </el-form-item>
+          </el-col> </el-row>
       </section>
 
       <!-- <section class="section_card">
@@ -495,6 +487,9 @@
         </el-row>
       </section> -->
 
+   
+   
+ 
       <section class="section_card">
         <div class="content_card" style=" display: flex;justify-content: center;padding: 25px 0;">
           <el-button @click="$router.go(-1)">取消</el-button>
@@ -1034,8 +1029,8 @@ export default {
       // this.setSandler(res.data.patrolUserId)
       // 巡查人员是字符串 需要处理成数组
       res.data.patrolUserId = res.data.patrolUserId
-      ? this.setSandler(res.data.patrolUserId)
-      : [];
+        ? this.setSandler(res.data.patrolUserId)
+        : [];
       // 巡查趟次名称
       res.data.patrolTimesName = res.data.patrolTimesName
         ? res.data.patrolTimesName.split(",")
@@ -1113,7 +1108,6 @@ export default {
     padding-bottom: 25px;
     font-size: 14px;
 
-
     .order_base_info {
       width: 85%;
       display: flex;
@@ -1121,16 +1115,14 @@ export default {
       border-bottom: 1px solid #d8d8d8;
       align-items: center;
 
-
-
       .order_type {
         width: 74px;
-        color: #FFDDB4;
+        color: #ffddb4;
         font-weight: 600;
         display: flex;
         justify-content: center;
         align-items: center;
-        background-image: url('../../../assets/images/v1.6_home/clearType.png');
+        background-image: url("../../../assets/images/v1.6_home/clearType.png");
         background-size: 100% 100%;
         background-repeat: no-repeat;
       }
@@ -1155,7 +1147,6 @@ export default {
           color: #666666;
         }
       }
-
     }
   }
 
@@ -1226,9 +1217,12 @@ export default {
         border-radius: 2px 2px 2px 2px;
         border: 1px solid #2f7ef5;
         cursor: pointer;
-
       }
     }
   }
+}
+
+.padding-top{
+  padding-top: 15px;
 }
 </style>

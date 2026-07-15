@@ -104,13 +104,13 @@
                                 <el-col :span="13">
                                     <el-form-item class="w_100" label-width="60px" label="桩号">
                                         K
-                                        <el-input @input="$forceUpdate()" v-model="item.baseData.stakeK"
+                                        <el-input @input="item.baseData.stakeK = String(item.baseData.stakeK || '').replace(/[^\d]/g, ''); $forceUpdate()" v-model="item.baseData.stakeK"
                                             placeholder="请输入内容"></el-input>
                                     </el-form-item>
                                 </el-col>
                                 <el-col :span="11">
                                     <el-form-item label-width="24px" class="w_1" label="+" >
-                                        <el-input @input="$forceUpdate()" v-model="item.baseData.stakeM"
+                                        <el-input @input="item.baseData.stakeM = String(item.baseData.stakeM || '').replace(/[^\d]/g, ''); $forceUpdate()" v-model="item.baseData.stakeM"
                                             placeholder="请输入内容"></el-input>
                                     </el-form-item>
                                 </el-col>
@@ -490,9 +490,11 @@ export default {
                     })
 
 
+                 
 
+params[0].notificationNumber=baseData.notificationNumber
 
-                    saveDoc({ hftzdList: params, baseData }, { businessId: this.$route.query.id, docCode: "new_hftzd_list", }).then(res => {
+                    saveDoc({ hftzdList: params, baseData,notificationNumber:this.ruleForm.list.notificationNumber }, { businessId: this.$route.query.id, docCode: "new_hftzd_list", }).then(res => {
                         if (res.code == 200) {
                             this.loading = false
                             this.$message.success('保存成功')

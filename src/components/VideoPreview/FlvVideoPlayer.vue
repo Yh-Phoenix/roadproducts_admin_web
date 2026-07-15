@@ -6,7 +6,8 @@
     <JessibucaPlayer v-else-if="!loading && url" class="video" ref="player" :videoUrl="url"
       @videoClose="onVideoClose" />
 
-    <div class="controller_box" v-if="(this.devicePlatform == 3 || this.devicePlatform == 4)&& !drone" style="min-width: 145px">
+      <!-- v-if="(this.devicePlatform == 3 || this.devicePlatform == 4)&& !drone"  -->
+    <div class="controller_box" style="min-width: 145px" v-if="(this.devicePlatform == 3 || this.devicePlatform == 4)&& !drone">
       <el-select @change="changeChannelId" style="margin-bottom: 15px;" ref="searchSelect" v-model="videoMap.channelId"
         placeholder="请选择播放通道" filterable>
         <el-option v-for="t in channelIdList" :key="t.channelId" :label="t.name" :value="t.channelId" />
@@ -400,7 +401,8 @@ export default {
 
 .controller_box {
   position: absolute;
-  left: 105%;
-  top: 0;
+  right: 10px;
+  top: 10px;
+  z-index: 10;
 }
 </style>

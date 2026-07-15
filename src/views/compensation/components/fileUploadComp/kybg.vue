@@ -37,7 +37,7 @@
           <el-col :span="8">
             <el-form-item class="w_250" label="事件时间" prop="fsTime">
               <el-date-picker disabled @input="$forceUpdate()" clearable v-model="ruleForm.fsTime" type="datetime"
-                format="yyyy-MM-dd HH:mm" value-format="yyyy-MM-dd HH:mm" placeholder="选择日期时间">
+                format="yyyy-MM-dd HH:mm:ss" value-format="yyyy-MM-dd HH:mm:ss" placeholder="选择日期时间">
               </el-date-picker>
             </el-form-item>
           </el-col>
@@ -72,7 +72,7 @@
         <el-row>
           <el-col :span="8">
             <el-form-item class="w_250" label="到达现场时间" prop="ddTime">
-              <el-date-picker clearable v-model="ruleForm.ddTime" type="datetime" value-format="yyyy-MM-dd HH:mm"
+              <el-date-picker clearable v-model="ruleForm.ddTime" type="datetime" value-format="yyyy-MM-dd HH:mm:ss"
                 placeholder="选择日期时间">
               </el-date-picker>
             </el-form-item>
@@ -83,7 +83,7 @@
               <el-col :span="11">
                 <el-form-item label="现场勘察时间" prop="kcStartTime" class="w_250">
                   <el-date-picker clearable v-model="ruleForm.kcStartTime" type="datetime"
-                    value-format="yyyy-MM-dd HH:mm" placeholder="选择日期时间">
+                    value-format="yyyy-MM-dd HH:mm:ss" placeholder="选择日期时间">
                   </el-date-picker>
                 </el-form-item>
               </el-col>
@@ -92,7 +92,7 @@
               </el-col>
               <el-col :span="11">
                 <el-form-item class="w_250" label-width="0px" label="" prop="kcEndTime">
-                  <el-date-picker clearable v-model="ruleForm.kcEndTime" type="datetime" value-format="yyyy-MM-dd HH:mm"
+                  <el-date-picker clearable v-model="ruleForm.kcEndTime" type="datetime" value-format="yyyy-MM-dd HH:mm:ss"
                     placeholder="选择日期时间">
                   </el-date-picker>
                 </el-form-item>

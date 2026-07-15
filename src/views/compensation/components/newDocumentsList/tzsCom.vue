@@ -238,7 +238,9 @@ export default {
                 const lossesRecord =this.data.inners[0].dsr.lossesInfoList;
                 let str='';
                 lossesRecord.forEach((item,index)=>{
-                        str+=item.no+" "+item.name+" "+item.unitPrice+"*"+Number(item.number)+"/"+item.unit+'='+item.subtotal+(index==lossesRecord.length-1?'':'     ')
+
+                    //  str+=item.no+" "+item.name+" "+item.unitPrice+"*"+Number(item.number)+"/"+item.unit+'='+item.subtotal+(index==lossesRecord.length-1?'':'     ')
+                        str+=item.no+" "+item.name+" "+item.unitPrice+"*"+Number(item.count)+"/"+item.unit+'='+item.subtotal+(index==lossesRecord.length-1?'':'     ')
                 })
                 
                

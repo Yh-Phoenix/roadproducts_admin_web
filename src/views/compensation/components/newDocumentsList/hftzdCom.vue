@@ -53,15 +53,15 @@
                     <div class="right">
                         {{ env === 'production' ? '山西交控集团' : '测试' }} <div class="border_b">{{ (dataObj && dataObj.baseData &&
                             dataObj.baseData.companyName) ||
-                            '公司' }}</div>
+                            '公司' }}   {{(dataObj && dataObj.baseData && dataObj.baseData.deptName) ||  '部门'}}</div>
                     </div>
                 </div>
 
                 <div class="row">
-                    <div class="right">
+                    <!-- <div class="right">
                         路网运行保障 <div class="border_b">{{ (dataObj && dataObj.baseData && dataObj.baseData.deptName) ||
                             '队' }}</div>(印章)
-                    </div>
+                    </div> -->
                 </div>
 
                 <div class="row">
@@ -123,18 +123,18 @@ export default {
     },
 
     computed: {
-
         YYYY() {
-            let y = (this.dataObj && this.dataObj.tbTime) ? moment(this.dataObj.tbTime).format('YYYY') : ''
+
+            let y = (this.dataObj && this.dataObj.hftzdList[0].tbTime) ? moment(this.dataObj.hftzdList[0].tbTime).format('YYYY') : ''
             return y
         },
 
         MM() {
-            let y = (this.dataObj && this.dataObj.tbTime) ? moment(this.dataObj.tbTime).format('MM') : ''
+            let y = (this.dataObj && this.dataObj.hftzdList[0].tbTime) ? moment(this.dataObj.hftzdList[0].tbTime).format('MM') : ''
             return y
         },
         dd() {
-            let y = (this.dataObj && this.dataObj.tbTime) ? moment(this.dataObj.tbTime).format('DD') : ''
+            let y = (this.dataObj && this.dataObj.hftzdList[0].tbTime) ? moment(this.dataObj.hftzdList[0].tbTime).format('DD') : ''
             return y
         },
 

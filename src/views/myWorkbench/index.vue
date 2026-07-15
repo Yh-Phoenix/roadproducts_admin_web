@@ -87,7 +87,7 @@
                             <div class="item_list">
                                 <div class="item"v-for="(t, i) in (createData.slice(0, createData.length - 1))"
                                     :key="i + Date.now() * 10">
-                                    <p @click="pendingisCheckedTopage(t)">{{ t.jtChecked || 0 }}</p>
+                                    <p @click.stop="pendingisCheckedTopage(t)">{{ t.jtChecked || 0 }}</p>
                                     <span>{{ t.title }}</span>
                                 </div>
 
@@ -945,6 +945,7 @@ export default {
 
         // 待审核业务跳转  isFallback:用来判断是否是 已回退业务点击
         pendingReviewTopage(item, isFallback = false) {
+      
             let { startTime, endTime } = this.getBusinessTime()
             if (item.title == '路网巡查') {
                 this.$router.push({
@@ -959,6 +960,7 @@ export default {
                 })
             }
             // 待审核中的其他 也是跳转清障救援
+       
             if ((item.title == '清障救援' || item.title == '其他') && this.$store.state.user.userInfo.dept.type !=0) {
                 this.$router.push({
                     path: '/clearanceRescue/query',
@@ -1030,12 +1032,27 @@ export default {
 
           // 已审核业务跳转  isFallback:用来判断是否是 已回退业务点击
         pendingisCheckedTopage(item, isFallback = false) {
+                console.log(item, this.$store.state.user.userInfo.companyType);
             let { startTime, endTime } = this.getBusinessTime()
+              
             if (item.title == '路网巡查') {
                 return
             }
+              
             // 集团账号跳转
             if ((item.title == '清障救援' || item.title == '其他') && this.$store.state.user.userInfo.companyType == 0) {
+                this.$router.push({
+                    path: '/clearanceRescue/querys',
+                    query: {
+                        jtYsh: 1,
+                        beginTime: this.queryData.timeType == 'CUSTOM' ? startTime : null,
+                        endTime: this.queryData.timeType == 'CUSTOM' ? endTime : null,
+                        timeType: this.queryData.timeType
+                    }
+                })
+            }
+
+                 if ((item.title == '清障救援' || item.title == '其他') && this.$store.state.user.userInfo.companyName =='集团总部') {
                 this.$router.push({
                     path: '/clearanceRescue/querys',
                     query: {
@@ -1073,6 +1090,7 @@ export default {
             if (item.title == '路网巡查') {
                 return
             }
+            
             // 集团账号跳转
             if ((item.title == '清障救援' || item.title == '其他') && this.$store.state.user.userInfo.companyType == 0) {
                 this.$router.push({
@@ -1085,6 +1103,19 @@ export default {
                     }
                 })
             }
+
+            if ((item.title == '清障救援' || item.title == '其他') && this.$store.state.user.userInfo.companyName =='集团总部') {
+                this.$router.push({
+                    path: '/clearanceRescue/querys',
+                    query: {
+                        jtYth: 1,
+                        beginTime: this.queryData.timeType == 'CUSTOM' ? startTime : null,
+                        endTime: this.queryData.timeType == 'CUSTOM' ? endTime : null,
+                        timeType: this.queryData.timeType
+                    }
+                })
+            }
+            
 
             if (item.title == '路产赔补偿') {
                 return
@@ -1433,15 +1464,20 @@ export default {
             // this.tableData.page.total = res.total;
 
             // console.log(res);
-
+            let arr=[]
             res.rows.map((t) => {
                 t.attachName = t.attachName ? t.attachName.split(",") : "";
                 // if (t.createBy == this.user.userName) {
                 //   t.isRead = 1
                 // }
+                if(t.businessTypeDesc.indexOf('补录')==-1){
+                    arr.push(t)
+                }
             });
 
-            this.announcementMessageList = res.rows;
+            // businessTypeDesc
+
+            this.announcementMessageList = arr;
             this.messageLoading = false
 
         },

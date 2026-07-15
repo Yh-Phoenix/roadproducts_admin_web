@@ -517,3 +517,12 @@ export function droneDataList(data){
 }
 
 
+// 违建统计列表
+export function statIllegalStructureCount(data){
+  return request({
+     url: `/roadProducts/businessReport/statIllegalStructureCount`,
+    method: 'post',
+    data
+  })
+}
+

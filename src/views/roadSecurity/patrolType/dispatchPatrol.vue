@@ -78,6 +78,12 @@
                             </el-select>
                         </el-form-item>
                     </el-col>
+                        <el-form-item label="" prop="isFloodSeason">
+                <el-select v-model="formInline.isFloodSeason" clearable placeholder="请选择是否汛期推送">
+                  <el-option v-for="item in abnormalList" :key="item.value" :label="item.label" :value="item.value"></el-option>
+                </el-select>
+              </el-form-item>
+            </el-col>
                     <el-col :span="3">
                         <el-form-item label="" prop="isMendData">
                             <el-select v-model="formInline.isMendData" clearable placeholder="是否补录">
@@ -240,14 +246,14 @@
                 </template>
                 <template #option="{ row }">
                     <el-row>
-                        <el-col :span="8">
+                        <el-col :span="6">
                             <el-button type="text" @click="handleDetail(row, 'info')">查看</el-button>
                         </el-col>
-                        <el-col :span="8" v-if="[0, 1, 2, 5].includes(Number(row.status))">
+                        <el-col :span="6" v-if="[0, 1, 2, 5].includes(Number(row.status))">
                             <el-button v-hasPermi="['roadSecurity:query:edit']" type="text"
                                 @click="handleEdit(row)">修改</el-button>
                         </el-col>
-                        <el-col :span="8" v-if="[0].includes(Number(row.status))">
+                        <el-col :span="6" v-if="[0].includes(Number(row.status))">
                             <el-button type="text" @click="handleDel(row)"
                                 v-hasPermi="['roadSecurity:query:cancel']">取消</el-button>
                         </el-col>
@@ -257,21 +263,24 @@
                         <div class="el-button--medium el-button--text el-button" @click="handlePrint(row)"
                             v-if="row.status == '4' || row.status == 4">打印</div>
                         <!-- </el-col> -->
-                        <el-col :span="8" v-hasPermi="['system:workOrderReturn:workOrderReturn']"
+                        <el-col :span="6" v-hasPermi="['system:workOrderReturn:workOrderReturn']"
                             v-if="row.status == '4'">
                             <el-button type="text" @click="handleFallback(row)"
                                 v-hasPermi="['roadSecurity:query:return']">回退</el-button>
                         </el-col>
-                        <el-col :span="8"
+                        <el-col :span="6"
                             v-if="row.status == '4' && row.isMendData == 1 && (!row.mendDataReviewStatus || row.mendDataReviewStatus == 3)">
                             <el-button @click="toRecord(row)" type="text">补录材料</el-button>
                         </el-col>
-                        <el-col :span="8" v-if="row.isMendData && row.mendDataReviewStatus == 1 && isJtSh">
+                        <el-col :span="6" v-if="row.isMendData && row.mendDataReviewStatus == 1 && isJtSh">
                             <el-button @click="handleDetail(row, 'audit')" type="text">补录审核</el-button>
                         </el-col>
-                        <el-col :span="8" v-if="row.updateTimeStatus == 1">
+                        <el-col :span="6" v-if="row.updateTimeStatus == 1">
                             <el-button @click="openChangeDialog(row)" type="text">时间修改</el-button>
                         </el-col>
+                           <el-col :span="6" v-if="row.status == '4'&&roles=='admin'">            
+                <el-button @click="handleFlood(row)" type="text">汛期推送</el-button>
+              </el-col>
                         <!-- <el-col :span="8" v-if="row.status == '3'">
                             <el-button v-hasPermi="['roadSecurity:query:approval']" type="text"
                                 @click="handleDetail(row, 'edit')">审批</el-button>
@@ -326,7 +335,8 @@ import {
     reqTReportRoadInfoRemove,
     cancelTReportRoadInfoRemove,
     gettReportRoadInfo,
-    updateTime
+    updateTime,
+    pushFloodSeason
 } from "@/api/roadSecurity/index.js";
 const recordDialog = () => import('../recordDialog.vue')
 const timeDialog = () => import('../timeDialog.vue')
@@ -343,6 +353,7 @@ export default {
     },
     data() {
         return {
+            roles:"",
             timeObj: {
                 id: null,
                 qfrqTime: null,
@@ -402,7 +413,8 @@ export default {
                 createEndTime: undefined,
                 statusList: undefined,
                 //  是否有巡查异常 0-无、1-有
-                hasAbnormal: undefined
+                hasAbnormal: undefined,
+                  isFloodSeason: undefined,
             },
             depList: [],
             orgList: [],
@@ -827,8 +839,28 @@ export default {
             this.getMainRoadInfoData(this.formInline.orgId)
 
         },
+
+          handleFlood(data) {
+   
+      this.$confirm(`此操作将推送${data.businessId}该工单, 是否继续?`, "提示", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+      })
+        .then(() => {
+          pushFloodSeason(JSON.stringify(data.id).trim()).then((res) => {
+            this.getData();
+            this.$message({
+              message: "操作成功",
+              type: "success",
+            });
+          });
+        })
+        .catch(() => { });
+    }
     },
     mounted() {
+         this.roles = this.$store.getters.roles[0]
         this.getDptData();
         // this.userList()
         getDicts('report_road_info_status').then(res => {
@@ -968,7 +1000,7 @@ export default {
                     title: "操作",
                     slots: { default: "option" },
                     align: "center",
-                    width: 200,
+                    width: 300,
                     fixed: "right"
                 },
             ]
@@ -1093,7 +1125,7 @@ export default {
                     title: "操作",
                     slots: { default: "option" },
                     align: "center",
-                    width: 200,
+                    width: 300,
                     fixed: "right"
                 },
             ]

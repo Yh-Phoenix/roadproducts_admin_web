@@ -219,6 +219,13 @@ export default {
       let zfyj = {
         inners: obj.inners
       }
+  console.log(1234655, obj.inners)
+      if(!obj.inners[0].sfz1.path&&!obj.inners[0].sfz2.path&!obj.inners[0].xsz1.path&&!obj.inners[0].xsz2.path&&!obj.inners[0].yyzz1.path&&!obj.inners[0].yyzz2.path){
+        this.$message.warning('照片必须至少上传一张！');
+            this.loading = false
+        return;
+      }
+    
 
       saveDoc({ zfyj }, { businessId: this.$route.query.id, docCode: "new_zfyj", }).then(res => {
         if (res.code == 200) {

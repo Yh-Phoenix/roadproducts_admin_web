@@ -47,6 +47,7 @@ import { getRoadClaimInfo, getmonthTotalStat } from "@/api/compensation/anaysis.
 import { getDeptListByUser } from '@/api/common.js'
 import moment from "moment";
 import { truncateDecimal } from '@/utils/utils.js'
+import Big from 'big.js'
 export default {
     data() {
         let that = this
@@ -204,21 +205,21 @@ export default {
                 sumRate: 0
             }
             res.data.list.map((item) => {
-                obj.thisClaimCnt += Number(item.thisClaimCnt)
-                obj.thisHandleCnt += Number(item.thisHandleCnt)
-                obj.thisUnHandleCnt += Number(item.thisUnHandleCnt)
-                // obj.thisHandleRate += Number(item.thisHandleRate)
-                obj.thisTotalAmount += Number(item.thisTotalAmount)
-                obj.thisReceivedAmount += Number(item.thisReceivedAmount)
-                obj.thisUnReceivedAmount += Number(item.thisUnReceivedAmount)
-                obj.sumClaimCnt += Number(item.sumClaimCnt)
-                obj.sumHandleCnt += Number(item.sumHandleCnt)
-                obj.sumUnHandleCnt += Number(item.sumUnHandleCnt)
-                // obj.sumHandleRate += Number(item.sumHandleRate)
-                obj.sumTotalAmount += Number(item.sumTotalAmount)
-                obj.sumReceivedAmount += Number(item.sumReceivedAmount)
-                obj.sumUnReceivedAmount += Number(item.sumUnReceivedAmount)
-                // obj.sumRate += Number(item.sumRate)
+                obj.thisClaimCnt = Number(new Big(obj.thisClaimCnt).plus(item.thisClaimCnt || 0))
+                obj.thisHandleCnt = Number(new Big(obj.thisHandleCnt).plus(item.thisHandleCnt || 0))
+                obj.thisUnHandleCnt = Number(new Big(obj.thisUnHandleCnt).plus(item.thisUnHandleCnt || 0))
+                // obj.thisHandleRate = Number(new Big(obj.thisHandleRate).plus(item.thisHandleRate || 0))
+                obj.thisTotalAmount = Number(new Big(obj.thisTotalAmount).plus(item.thisTotalAmount || 0))
+                obj.thisReceivedAmount = Number(new Big(obj.thisReceivedAmount).plus(item.thisReceivedAmount || 0))
+                obj.thisUnReceivedAmount = Number(new Big(obj.thisUnReceivedAmount).plus(item.thisUnReceivedAmount || 0))
+                obj.sumClaimCnt = Number(new Big(obj.sumClaimCnt).plus(item.sumClaimCnt || 0))
+                obj.sumHandleCnt = Number(new Big(obj.sumHandleCnt).plus(item.sumHandleCnt || 0))
+                obj.sumUnHandleCnt = Number(new Big(obj.sumUnHandleCnt).plus(item.sumUnHandleCnt || 0))
+                // obj.sumHandleRate = Number(new Big(obj.sumHandleRate).plus(item.sumHandleRate || 0))
+                obj.sumTotalAmount = Number(new Big(obj.sumTotalAmount).plus(item.sumTotalAmount || 0))
+                obj.sumReceivedAmount = Number(new Big(obj.sumReceivedAmount).plus(item.sumReceivedAmount || 0))
+                obj.sumUnReceivedAmount = Number(new Big(obj.sumUnReceivedAmount).plus(item.sumUnReceivedAmount || 0))
+                // obj.sumRate = Number(new Big(obj.sumRate).plus(item.sumRate || 0))
 
             })
 

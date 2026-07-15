@@ -61,32 +61,32 @@
                     <td colspan="2">{{ item1.remark || '' }}</td>
                 </tr>
                 <tr>
-                    <td colspan="12" style="text-align: left;padding-left: 12px">验收人签字:</td>
+                    <td colspan="12" style="text-align: left;padding-left: 12px">验收人签字:{{ item.squadronLeaderName || '' }}&nbsp; &nbsp;&nbsp;&nbsp;{{ item.recoveryLeader || '' }}</td>
                 </tr>
 
 
                 <tr style="height: 200px;">
                     <td colspan="6" style="position: relative;">
-                        <div style="position: absolute;top:20px;left:12px">负责人:{{ item.squadronLeaderName || '' }}
+                        <div style="position: absolute;top:20px;left:12px">路网运行保障队负责人:{{ item.squadronLeaderName || '' }}
                         </div>
 
 
-
+<!-- 
                         <div class="bottom"
                             style=" position: absolute; bottom: 10px;right: 0px; width: 80%; text-align: right; padding: 0 15px;">
                             （路网运行保障队印章）
-                        </div>
+                        </div> -->
 
                     </td>
                     <td colspan="6" style="position: relative;">
-                        <div style="position: absolute;top:20px;left:12px">负责人: {{ item.recoveryLeader || '' }}</div>
+                        <div style="position: absolute;top:20px;left:12px">公路路产所属管养部门负责人: {{ item.recoveryLeader || '' }}</div>
 
 
 
-                        <div class="bottom"
+                        <!-- <div class="bottom"
                             style=" position: absolute; bottom: 10px;right:0px; width: 80%; text-align: right; padding: 0 15px;">
                             （公路路产所属管养部门印章）
-                        </div>
+                        </div> -->
 
                     </td>
                 </tr>

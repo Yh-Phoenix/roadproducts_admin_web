@@ -59,8 +59,8 @@
             </el-table-column> -->
             <el-table-column prop="xcPate" label="巡查率" align="center">
             </el-table-column>
-            <el-table-column prop="totalMileage" label="巡查总里程 (公里)" align="center">
-            </el-table-column>
+            <!-- <el-table-column prop="totalMileage" label="巡查总里程 (公里)" align="center">
+            </el-table-column> -->
             <el-table-column prop="ywcMileage" label="已完成巡查里程 (公里)" align="center">
             </el-table-column>
             <!-- <el-table-column prop="wwcMileage" label="未完成巡查里程 (公里)" align="center">

@@ -322,8 +322,15 @@
 
 
             <div id="print">
+              <div v-if="t.label=='委托书'&&ruleForm1&&ruleForm1.wts"  class="wts_img">
+                  <img  :src="imgUrl+ruleForm1.wts.fileUrl" alt="" />
+              </div>
+              
               <!-- 去掉前面的new_ -->
-              <component :is="t.comp" :data="{...ruleForm1[t.code.replace('new_','')], baseData: ruleForm1.baseData ,hftzdList:ruleForm1['hftzdList'],hfysdList:ruleForm1['hfysdList']}"></component>
+               <div v-if="t.code">
+              <component  :is="t.comp" :data="{...ruleForm1[t.code.replace('new_','')], baseData: ruleForm1.baseData ,hftzdList:ruleForm1['hftzdList'],hfysdList:ruleForm1['hfysdList']}"></component>
+
+               </div>
             </div>
 
           </div>
@@ -369,6 +376,7 @@ export default {
       printTitle: '',
       // 打印的id
       currentId: '',
+        imgUrl: process.env.VUE_APP_BASE_API,
       print: {
         id: 'print',
         popTitle: this.printTitle || '', // 打印配置页上方标题
@@ -727,12 +735,15 @@ export default {
     async getData() {
       getAllDocData(this.$route.query.id).then(
         res => {
+
+        
           this.ruleForm1 = res.data
           for (const key in this.ruleForm1) {
             if (!this.ruleForm1[key]) {
               this.ruleForm1[key] = {}
             }
           }
+            console.log(555, this.ruleForm1)
           // console.log(this.ruleForm1);
 
           // 数据处理
@@ -1207,5 +1218,15 @@ export default {
 
 .change-label-calss ::v-deep .el-form-item__label {
   line-height: 20px;
+}
+
+
+.wts_img{
+  width: 60vw;
+  text-align: center;
+  margin: 20px 0 0;
+}
+.wts_img img{
+  width: 100%;
 }
 </style>

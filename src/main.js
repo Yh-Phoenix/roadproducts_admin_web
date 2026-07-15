@@ -1,5 +1,5 @@
 import Vue from 'vue'
-import BaiduMap from 'vue-baidu-map' //百度地图组件
+// import BaiduMap from 'vue-baidu-map' //百度地图组件
 import Cookies from 'js-cookie'
 
 import Element from 'element-ui'
@@ -112,10 +112,12 @@ Vue.filter('formatNum', function (value) {
 })
 
 Vue.config.productionTip = false
-Vue.use(BaiduMap, {
-  // ak 是在百度地图开发者平台申请的密钥 详见 http://lbsyun.baidu.com/apiconsole/key */
-  ak: 'eDJCwnPHF92a6hP7HbX6k1V3SFINDzj0'
-})
+// Vue.use(BaiduMap, {
+//   // ak 是在百度地图开发者平台申请的密钥 详见 http://lbsyun.baidu.com/apiconsole/key */
+//   // ak: 'eDJCwnPHF92a6hP7HbX6k1V3SFINDzj0'
+//     ak: '5rlwlrpjRM4rVhfO2pCISUq4ppM5UT4F'
+  
+// })
 
 
   // 初始化vue-amap

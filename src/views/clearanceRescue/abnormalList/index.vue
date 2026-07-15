@@ -45,7 +45,7 @@
                 <el-button @click="handleExport">导出</el-button>
             </div>
         </el-row>
-        <vxe-grid ref="table" highlight-hover-row stripe border max-height="700" @page-change="handlePageChange"
+        <vxe-grid ref="table" highlight-hover-row stripe border max-height="700" @page-change="handlePageChange" @cell-click="handleCellClick"
             :pager-config="table.page" :loading="table.loading" :columns="columns" :data="table.datas"
             class="mytable-scrollbar">
             <template #handle="{ row }">
@@ -267,6 +267,15 @@ export default {
             this.table.page.total = res.total
             this.table.loading = false
         },
+
+          handleCellClick(data){
+            if(data.columnIndex==3){
+                 this.$router.push(`/clearanceRescue/clearanceDetails?id=${data.row.id}&type=info`)
+
+
+             
+            }
+        }
     },
 };
 </script>

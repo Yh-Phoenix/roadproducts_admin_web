@@ -6,6 +6,7 @@ import errorCode from '@/utils/errorCode'
 import { tansParams, blobValidate } from "@/utils/ruoyi";
 import cache from '@/plugins/cache'
 import { saveAs } from 'file-saver'
+import { buildArtemisHeaders } from '@/utils/artemisSign'
 
 let downloadLoadingInstance;
 // 是否显示重新登录
@@ -22,6 +23,14 @@ const service = axios.create({
 
 // request拦截器
 service.interceptors.request.use(config => {
+
+  // if(config.url=='/api/video/v1/cameras/previewURLs'){
+  //   config.baseURL='/artemis';
+  //   config.headers.isToken = false 
+  //   const artemisHeaders = buildArtemisHeaders({ method: config.method, url: config.url })
+  //   Object.keys(artemisHeaders).forEach(k => { config.headers[k] = artemisHeaders[k] })
+  //   config.isArtemis = true 
+  // }
   // 是否需要设置 token
   const isToken = (config.headers || {}).isToken === false
   // 是否需要防止数据重复提交
@@ -67,6 +76,11 @@ service.interceptors.request.use(config => {
 
 // 响应拦截器
 service.interceptors.response.use(res => {
+    // 海康 Artemis 返回结构为 { code:'0', msg, data }，成功码为字符串 '0'，
+    // 直接透传，不走 ruoyi 的 code 处理（否则 code!=='200' 会被误判为错误）
+    if (res.config && res.config.isArtemis) {
+      return res.data
+    }
     // 未设置状态码则默认成功状态
     const code = res.data.code || 200;
     // 获取错误信息

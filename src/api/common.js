@@ -155,6 +155,15 @@ export function getDeptListByUser(data) {
     params: data
   })
 }
+export function getCompanyListByUser(data) {
+  return request({
+    url: `/roadProducts/maintainSystem/patrolFlood/companyList`,
+    method: 'POST',
+    data: data
+  })
+}
+
+
 // 获取公司列表(自己的那个数据)
 export function getDeptListByOurSelf(data) {
   return request({

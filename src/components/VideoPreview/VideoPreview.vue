@@ -1,9 +1,7 @@
 <template>
   <div class="container">
-    <el-dialog :show-close="false" :visible.sync="isShow" :isShow="show" @close="setCloseDialog" top="10vh"
-      class="xVideoDia" append-to-body :close-on-click-modal="false" :close-on-press-escape="false">
-
-
+    <el-dialog :show-close="false" :visible.sync="isShow" :isShow="show" @close="setCloseDialog" top="10vh" class="xVideoDia" append-to-body
+      :close-on-click-modal="false" :close-on-press-escape="false">
 
       <!-- 自定义title -->
       <div slot="title" class="header-title">
@@ -13,16 +11,15 @@
 
       <div class="title_info">
 
-        <div class="left" >
+        <div class="left">
 
           <span style="margin-right: 5px;">
             [{{ rowMap.title }}] {{ rowMap.vehcli }}
           </span>
 
-          <el-select ref="searchSelect" :popper-class="'type_popper'" :filter-method="handleInput"
-            v-model="maintenanceType" placeholder="请选择维护类型" filterable clearable v-if="!rowMap.drone">
-            <el-option v-for="dict in dict.type.vehicle_clean" :key="dict.value" :label="dict.label"
-              :value="dict.label" />
+          <el-select ref="searchSelect" :popper-class="'type_popper'" :filter-method="handleInput" v-model="maintenanceType" placeholder="请选择维护类型" filterable
+            clearable v-if="!rowMap.drone">
+            <el-option v-for="dict in dict.type.vehicle_clean" :key="dict.value" :label="dict.label" :value="dict.label" />
           </el-select>
 
           <img @click="sendVehicleMaintenanceRemind" src="../../assets/images/v1.6_home/send.png" alt=""
@@ -35,36 +32,38 @@
 
       </div>
 
-      <div v-if="isShow && videoMap.devicePlatform == 1" id="playWnd" class="playWnd"
-        style="position: absolute; z-index: 998;">
+      <!-- 海康视频：单画面播放 + 通道下拉切换（只播第一个，切换时按需取流，避免并发请求） -->
+      <div v-if="isShow && videoMap.devicePlatform == 1" class="player-wrap">     
+        <div class="controller_box" v-if="channelIdList.length">
+          <el-select @change="changeChannelId" v-model="currentChannelId" placeholder="请选择播放通道" filterable>
+            <el-option v-for="(t, i) in channelIdList" :key="t.channelId || t" :label="channelLabel(t, i)" :value="t.channelId || t" />
+          </el-select>
+          <el-button size="mini" type="primary" @click="talkStart" :disabled="!talkUrl" style="margin-left: 8px;">开始对讲</el-button>
+          <el-button size="mini" type="danger" @click="talkStop" style="margin-left: 4px;">停止对讲</el-button>
+        </div>
+           <div id="playWnd_single" class="playWnd-single" ></div>
       </div>
-      <div v-else-if="isShow && videoMap.devicePlatform != 1" class="playWnd" style="margin-top: 15px; width: 900px;
-    ">
-        <FlvVideoPlayer ref="VideoPlayerPY" :devicePlatform="rowMap.devicePlatform" :plate="rowMap.vehcli" :drone="rowMap.drone" :vehicleIndexCode="rowMap.vehicleIndexCode"/>
+      <div v-else-if="isShow && videoMap.devicePlatform != 1" class="playWnd" style="margin-top: 15px; width: 900px;">
+        <FlvVideoPlayer ref="VideoPlayerPY" :devicePlatform="rowMap.devicePlatform" :plate="rowMap.vehcli" :drone="rowMap.drone"
+          :vehicleIndexCode="rowMap.vehicleIndexCode" />
       </div>
 
     </el-dialog>
-
 
   </div>
 </template>
 
 <script>
-// import "./js/jsencrypt.min.js";
-// import "./js/jquery-3.7.1.min.js"
-// import "./js/web-control_1.2.5.min.js";
-//声明公用变量
-var oWebControl;
-var initCount = 0;
-var pubKey = "";
-var video_w = 900;
-var video_h = 600;
 import {
   getChannels,
-  getFindUrl
+  getPlayStart,
 } from "@/api/roadSecurity/index.js";
 import { vehicleMaintenanceRemind } from "@/api/home";
 const FlvVideoPlayer = () => import("@/components/VideoPreview/FlvVideoPlayer");
+
+// 是否支持MSE（决定JSPlugin播放模式：0-普通模式，1-高级模式）
+const MSE_IS_SUPPORT = typeof window !== 'undefined' && !!window.MediaSource;
+
 export default {
   dicts: ['vehicle_clean'],
   props: {
@@ -92,8 +91,6 @@ export default {
     },
   },
 
-
-
   // 自定义指令
   directive: {
     isLength: {
@@ -108,18 +105,18 @@ export default {
   },
 
   watch: {
-
     show(n) {
       this.isShow = n;
-      // 如果关闭了弹窗 对应的插件弹窗也需要隐藏
       if (!n) {
-        // oWebControl.JS_HideWnd();
-
-        oWebControl = undefined
+        this.destroyPlayers()
         return
       }
       // 用于获取流接口（判断是否中断请求 如果弹窗关闭则中断）
       sessionStorage.setItem('closeVideo', false)
+      // 海康视频：每次打开弹窗重新取流播放
+      if (this.rowMap && this.rowMap.devicePlatform == 1) {
+        this.$nextTick(() => { this.getData() })
+      }
     },
     videoMap: {
       handler(newName, oldName) {
@@ -136,14 +133,22 @@ export default {
       isShowLoading: false,
       isShow: this.show,
       rowMap: this.videoMap,
-      indexCodeList: [],
+      channelIdList: [],
+      // 当前选中的通道（el-select 绑定）
+      currentChannelId: '',
+      // 对讲地址（与预览地址一致）
+      talkUrl: '',
+      // JSPlugin 播放器实例（单画面，只保留一个）
+      players: [],
       timer: null,
 
     };
   },
   created() { },
   mounted() {
-    
+    // 监听窗口尺寸变化，JSPlugin 实例随容器自适应
+    window.addEventListener('resize', this.handleResize)
+
     // 只有海康视频才走下面
     if (this.rowMap && this.rowMap.devicePlatform != 1) {
       // 用于获取流接口（判断是否中断请求 如果弹窗关闭则中断）
@@ -151,43 +156,25 @@ export default {
       return
     }
 
-    this.$nextTick(function () {
-      video_w = this.width
-      video_h = this.height
-      let that = this;
-      that.getData();
-      this.timer = setTimeout(() => {
-        $(window).resize(function () {
-          if (oWebControl != null) {
-            oWebControl.JS_Resize(video_w, video_h);
-            that.setWndCover();
-          }
-        });
-        $(window).scroll(function () {
-          if (oWebControl != null) {
-            oWebControl.JS_Resize(video_w, video_h);
-            that.setWndCover();
-          }
-        });
-        // console.log(this.indexCodeList)
-      }, 80);
-    });
+    // 首次若已显示则播放
+    if (this.isShow) {
+      this.$nextTick(function () {
+        this.getData();
+      });
+    }
 
   },
   methods: {
-    // 处理输入框内容 
+    // 处理输入框内容
     handleInput(str) {
-
       // 限制长度
       this.maintenanceType = str.length > 20 ? str.substr(0, 20) : str
       this.$refs.searchSelect.$data.selectedLabel = this.maintenanceType
-
     },
 
     // 发送方法
     sendVehicleMaintenanceRemind() {
       let user = this.$store.getters.userInfo
-      // console.log(user);
 
       if (!this.maintenanceType) {
         this.$message.warning('请选择维护类型')
@@ -203,450 +190,276 @@ export default {
         project: this.maintenanceType
       }
 
-
       vehicleMaintenanceRemind(param).then(res => {
         if (res.code == 200) {
-          // this.$message.success(res.msg)
           this.$message.success('发送成功')
           this.maintenanceType = ''
         }
-        // }else if (res.code==500) {
-        //     this.$message.error(res.msg)
-        // }
       })
     },
 
+    // 阿拉伯数字转中文（1-99），用于通道兜底命名
+    toChineseNum(n) {
+      const digits = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九']
+      if (n <= 0) return String(n)
+      if (n < 10) return digits[n]
+      if (n < 20) return '十' + (n % 10 === 0 ? '' : digits[n % 10])
+      const tens = Math.floor(n / 10)
+      const ones = n % 10
+      return digits[tens] + '十' + (ones === 0 ? '' : digits[ones])
+    },
 
+    // 通道下拉展示文本：有 name 用 name，否则用 通道一/通道二...
+    channelLabel(item, index) {
+      if (item && item.name) return item.name
+      return '通道' + this.toChineseNum(index + 1)
+    },
 
+    /**
+     * 创建一个 JSPlugin 单画面实例（1x1），绑定到 #playWnd_single
+     * 海康 h5player.min.js 已在 index.html 全局引入，window.JSPlugin 即构造函数
+     */
+    createPlayer() {
+      if (typeof window.JSPlugin === 'undefined') {
+        this.$message.error('JSPlugin未加载，请检查h5player.min.js是否正确引入')
+        console.error('JSPlugin未加载，window.JSPlugin 不存在')
+        return null
+      }
+      // 用绝对路径，避免受路由影响导致decoder/wasm加载失败
+      let szBasePath = (process.env.BASE_URL || '/') + 'js/'
+      let p = new window.JSPlugin({
+        szId: 'playWnd_single',      // 单画面容器id
+        szBasePath: szBasePath,      // h5player.min.js 及 decoder 文件所在路径
+        iMaxSplit: 1,
+        iCurrentSplit: 1,
+        openDebug: true,
+        oStyle: {
+          borderSelect: '#FFCC00',
+        }
+      })
+      p.JS_ArrangeWindow(1)
+      // 消息回调
+      p.JS_SetWindowControlCallback({
+        pluginErrorHandler: function (iWndIndex, iErrorCode, oError) {
+          console.error('pluginError:', iErrorCode, oError)
+        },
+        firstFrameDisplay: function (iWndIndex, iWidth, iHeight) {
+          console.log('首帧显示')
+        },
+        // 对讲错误回调
+        talkPluginErrorHandler: function (iErrorCode, oErrorInfo) {
+          console.error('对讲错误 talkPluginErrorHandler:', iErrorCode, oErrorInfo)
+        },
+      })
 
-    // clickSend() {
-    //   // 先关闭视频弹窗
-    //   this.setCloseDialog()
-    //   // 然后再发送弹窗
-    //   window.icon_click('send')
-    // },
+      // 等真实布局完成（nextTick 之后还要等一帧）再按容器实际尺寸 resize，
+      // 避免 JSPlugin 沿用默认 400x300 导致画面被压缩
+      this._resizePlayerToContainer(p)
 
+      // 监听容器尺寸变化（弹窗伸缩、窗口大小改变等），自动同步给播放器
+      this._observeContainer(p)
+
+      return p
+    },
+
+    // 主动按弹窗 body 可用空间 resize 播放器
+    _resizePlayerToContainer(player, delay = 0) {
+      if (!player || !player.JS_Resize) return
+      const doResize = () => {
+        const body = document.querySelector('.xVideoDia .el-dialog__body')
+        const titleInfo = document.querySelector('.xVideoDia .title_info')
+        if (!body) return
+        // body 宽度（减去 padding）作为播放宽度
+        const w = body.clientWidth - 40  // padding 左右各 20px
+        // body 高度减去 title_info 和 margin
+        const titleH = titleInfo ? titleInfo.offsetHeight : 0
+        const h = body.clientHeight - titleH - 80  // margin-top: 15px 约 30px
+        if (w > 0 && h > 0) {
+          console.log('JS_Resize:', w, h)
+          player.JS_Resize(w, h)
+        }
+      }
+      if (delay > 0) {
+        setTimeout(doResize, delay)
+      } else {
+        requestAnimationFrame(() => requestAnimationFrame(doResize))
+      }
+    },
+
+    // 用 ResizeObserver 监听弹窗 body 尺寸变化，实时同步给播放器
+    _observeContainer(player) {
+      if (typeof ResizeObserver === 'undefined') return
+      const body = document.querySelector('.xVideoDia .el-dialog__body')
+      if (!body) return
+      if (this._containerObserver) this._containerObserver.disconnect()
+      this._containerObserver = new ResizeObserver(() => {
+        this._resizePlayerToContainer(player)
+      })
+      this._containerObserver.observe(body)
+    },
+
+    // 窗口尺寸变化时，JSPlugin 实例随容器自适应
+    handleResize() {
+      this.players.forEach(p => {
+        if (!p) return
+        this._resizePlayerToContainer(p)
+      })
+    },
+
+    // 停止并销毁所有 JSPlugin 播放器实例
+    destroyPlayers() {
+      if (this._containerObserver) {
+        this._containerObserver.disconnect()
+        this._containerObserver = null
+      }
+      this.players.forEach(p => {
+        if (!p) return
+        try {
+          if (p.JS_StopRealPlayAll) {
+            // 先停止取流，停止成功后再销毁实例
+            p.JS_StopRealPlayAll().then(() => {
+              if (p.JS_Destroy) p.JS_Destroy()
+            }, e => console.error(e))
+          } else if (p.JS_Destroy) {
+            p.JS_Destroy()
+          }
+        } catch (e) {
+          console.error(e)
+        }
+      })
+      this.players = []
+    },
+
+    /**
+     * 获取通道列表，默认播放第一个通道（按需取流，不并发请求）
+     * channelIdList 通过接口 getChannels 返回
+     */
     async getData() {
-      // console.log(this.rowMap);
-      let obj = {
-        patrolNub: this.rowMap?.vehcli,
-        // patrolNub: "晋A12345",
-        // pageNo: "1",
-        // pageSize: "99",
-      };
+      if (!(this.rowMap && this.rowMap.devicePlatform == 1)) return
+      // 确保播放容器DOM已渲染完毕
+      await this.$nextTick()
+      try {
+        // 1. 获取通道列表
+        let res = await getChannels(this.rowMap.vehcli)
+        this.channelIdList = res?.data || []
+        if (!this.channelIdList.length) {
+          this.$message.warning('未获取到通道信息')
+          return
+        }
 
+        // 2. 默认选第一个通道
+        let first = this.channelIdList[0]
+        let channelCode = first.channelId || first
+        this.currentChannelId = channelCode
 
-
-
-
-      // 获取监控点的indexCode
-      let res = await getChannels(this.rowMap.vehcli);
-
-      // console.log(res);
-      // let ls = res?.data?.list;
-      this.indexCodeList = res?.data?.map(t => t.channelId);
-
-      // 根据设备编号获取流
-      // let res3 = await getFindUrl(this.indexCodeList[0].indexCode)
-      // console.log(res3);
-      this.initPlugin(() => this.setOpenVideo(this.indexCodeList));
-      // this.initPlugin(()=>this.setOpenVideo([{indexCode:'dcf38a43648d405fbe48bc314a680c51'}]));
-
-      // if (this.rowMap?.startTimeStamp) this.setOpenVideo2(ls);
-      // else this.setOpenVideo(ls);
-    },
-    // 预览方法
-    setOpenVideo(ls) {
-      if (ls.length <= 0) {
-        return
-      }
-
-
-      // 迭代监控点列表
-      ls.forEach((cameraIndexCode, index) => {
-        let streamMode = 0; // 主子码流标识：0-主码流，1-子码流
-        let ezvizDirect = 0; // 主子码流标识：0-主码流，1-子码流
-        let transMode = 1; // 传输协议：0-UDP，1-TCP
-        let cascade = 1; // 传输协议：0-UDP，1-TCP
-        let gpuMode = 0; // 是否启用GPU硬解，0-不启用，1-启用
-        let wndId = index; // 播放窗口序号，根据索引设置
-
-        oWebControl.JS_RequestInterface({
-          funcName: "startPreview",
-          argument: JSON.stringify({
-            cameraIndexCode: cameraIndexCode.trim(), // 监控点编号，去除多余空格
-            streamMode: streamMode, // 主子码流标识
-            transMode: transMode, // 传输协议
-            gpuMode: gpuMode, // 是否开启GPU硬解
-            wndId: wndId + 1, // 窗口序号
-            ezvizDirect: ezvizDirect, // 可指定播放窗口
-            cascade: cascade, // 可指定播放窗口
-          }),
-        });
-      })
-
-      return
-      // console.log("实时");
-      let cameraIndexCode = ls[0]; //获取输入的监控点编号值，必填
-
-      // let cameraIndexCode = 'f8ffd62203bf4fc5af230261d273a855'; //获取输入的监控点编号值，必填
-      let streamMode = 0; //主子码流标识：0-主码流，1-子码流
-      let ezvizDirect = 0; //主子码流标识：0-主码流，1-子码流
-      let transMode = 1; //传输协议：0-UDP，1-TCP
-      let cascade = 1; //传输协议：0-UDP，1-TCP
-      let gpuMode = 0; //是否启用GPU硬解，0-不启用，1-启用
-      let wndId = -1; //播放窗口序号（在2x2以上布局下可指定播放窗口）
-      // cameraIndexCode = cameraIndexCode.replace(/(^\s*)/g, "");
-      // cameraIndexCode = cameraIndexCode.replace(/(\s*$)/g, "");
-
-      oWebControl.JS_RequestInterface({
-        funcName: "startPreview",
-        argument: JSON.stringify({
-          cameraIndexCode: cameraIndexCode, //监控点编号
-          streamMode: streamMode, //主子码流标识
-          transMode: transMode, //传输协议
-          gpuMode: gpuMode, //是否开启GPU硬解
-          wndId: wndId, //可指定播放窗口
-          ezvizDirect: ezvizDirect, //可指定播放窗口
-          cascade: cascade, //可指定播放窗口
-        }),
-      });
-    },
-
-    // 回放方法
-    setOpenVideo2(ls) {
-      console.log("回显");
-      let cameraIndexCode = ls?.[0].indexCode; //获取输入的监控点编号值，必填
-      // let cameraIndexCode = 'f8ffd62203bf4fc5af230261d273a855'; //获取输入的监控点编号值，必填
-      // let streamMode = 0; //主子码流标识：0-主码流，1-子码流
-      let ezvizDirect = 0; //主子码流标识：0-主码流，1-子码流
-      let transMode = 1; //传输协议：0-UDP，1-TCP
-      let cascade = 0; //传输协议：0-UDP，1-TCP
-      let gpuMode = 0; //是否启用GPU硬解，0-不启用，1-启用
-      let wndId = -1; //播放窗口序号（在2x2以上布局下可指定播放窗口）
-      let startTimeStamp = this.rowMap?.startTimeStamp;
-      let endTimeStamp = this.rowMap?.endTimeStamp;
-      let playTimeStamp = this.rowMap?.playTimeStamp;
-      let recordLocation = 1;
-
-      oWebControl.JS_RequestInterface({
-        funcName: "startPreview",
-        argument: JSON.stringify({
-          cameraIndexCode: cameraIndexCode, //监控点编号
-          // streamMode: streamMode, //主子码流标识
-          transMode: transMode, //传输协议
-          gpuMode: gpuMode, //是否开启GPU硬解
-          wndId: wndId, //可指定播放窗口
-          ezvizDirect: ezvizDirect, //可指定播放窗口
-          cascade: cascade, //可指定播放窗口
-          startTimeStamp: startTimeStamp,
-          endTimeStamp: endTimeStamp,
-          playTimeStamp: playTimeStamp,
-          recordLocation: recordLocation,
-        }),
-      });
-    },
-    setWndCover() {
-      var iWidth = $(window).width();
-      var iHeight = $(window).height();
-      var oDivRect = $("#playWnd")?.get(0)?.getBoundingClientRect();
-
-      var iCoverLeft = oDivRect.left < 0 ? Math.abs(oDivRect.left) : 0;
-      var iCoverTop = oDivRect.top < 0 ? Math.abs(oDivRect.top) : 0;
-      var iCoverRight =
-        oDivRect.right - iWidth > 0 ? Math.round(oDivRect.right - iWidth) : 0;
-      var iCoverBottom =
-        oDivRect.bottom - iHeight > 0
-          ? Math.round(oDivRect.bottom - iHeight)
-          : 0;
-
-      iCoverLeft = iCoverLeft > video_w ? video_w : iCoverLeft;
-      iCoverTop = iCoverTop > video_h ? video_h : iCoverTop;
-      iCoverRight = iCoverRight > video_w ? video_w : iCoverRight;
-      iCoverBottom = iCoverBottom > video_h ? video_h : iCoverBottom;
-
-      oWebControl.JS_RepairPartWindow(0, 0, video_w + 1, video_h); // 多1个像素点防止还原后边界缺失一个像素条
-      if (iCoverLeft != 0) {
-        oWebControl.JS_CuttingPartWindow(0, 0, iCoverLeft, video_h);
-      }
-      if (iCoverTop != 0) {
-        oWebControl.JS_CuttingPartWindow(0, 0, video_w + 1, iCoverTop); // 多剪掉一个像素条，防止出现剪掉一部分窗口后出现一个像素条
-      }
-      if (iCoverRight != 0) {
-        oWebControl.JS_CuttingPartWindow(
-          video_w - iCoverRight,
-          0,
-          iCoverRight,
-          video_h
-        );
-      }
-      if (iCoverBottom != 0) {
-        oWebControl.JS_CuttingPartWindow(
-          0,
-          video_h - iCoverBottom,
-          video_w,
-          iCoverBottom
-        );
+        // 3. 等待容器渲染，清理旧实例后只播第一个
+        await this.$nextTick()
+        this.destroyPlayers()
+        await this.playChannel(channelCode)
+      } catch (err) {
+        console.error('获取通道列表失败:', err)
       }
     },
-    setVideoOpen() {
-      var cameraIndexCode = ""; //获取输入的监控点编号值，必填
-      var streamMode = 0; //主子码流标识：0-主码流，1-子码流
-      var transMode = 1; //传输协议：0-UDP，1-TCP
-      var gpuMode = 0; //是否启用GPU硬解，0-不启用，1-启用
-      var wndId = -1; //播放窗口序号（在2x2以上布局下可指定播放窗口）
 
-      cameraIndexCode = cameraIndexCode.replace(/(^\s*)/g, "");
-      cameraIndexCode = cameraIndexCode.replace(/(\s*$)/g, "");
+    /**
+     * 取某个通道的流并用 JSPlugin 播放到第0个窗口
+     * - 首次：创建实例后播放
+     * - 切换：复用实例，先 JS_Stop(0) 再 JS_Play（避免重建实例导致画面抖动）
+     */
+    async playChannel(channelCode) {
+      if (!channelCode) return
+      try {
+        let playRes = await getPlayStart({
+          vehiclePlate: this.rowMap.vehcli,
+          channelCode: channelCode,
+          devicePlatform: 1
+        })
+        if (playRes.code == 200 && playRes.data) {
+          // playRes.data 形如：wss://211.142.13.13:6014/proxy/172.16.20.21:559/openUrl/{token}
+          // 海康流媒体网关的 WebSocket 取流地址，JSPlugin 原生支持，直接透传给 JS_Play，
+          // 不做任何代理改写（wss 走 WebSocket 直连，旧的 /hls 代理仅适用于 video.js 播 m3u8）
+          let playURL = playRes.data
+          // 保存对讲地址（与预览地址一致）
+          this.talkUrl = playURL
+          let mode = MSE_IS_SUPPORT ? 0 : 1   // 支持MSE用普通模式，否则高级模式
 
-      oWebControl.JS_RequestInterface({
-        funcName: "startPreview",
-        argument: JSON.stringify({
-          cameraIndexCode: cameraIndexCode, //监控点编号
-          streamMode: streamMode, //主子码流标识
-          transMode: transMode, //传输协议
-          gpuMode: gpuMode, //是否开启GPU硬解
-          wndId: wndId, //可指定播放窗口
-        }),
-      });
-    },
-    initPlugin(callback) {
-      let that = this;
-      oWebControl = new WebControl({
-        szPluginContainer: "playWnd", // 指定容器id
-        iServicePortStart: 15900, // 指定起止端口号，建议使用该值
-        iServicePortEnd: 15900,
-        szClassId: "23BF3B0A-2C56-4D97-9C03-0CB103AA8F11", // 用于IE10使用ActiveX的clsid
-        cbConnectSuccess: function () {
-          // 创建WebControl实例成功
-          oWebControl
-            .JS_StartService("window", {
-              // WebControl实例创建成功后需要启动服务
-              dllPath: "./VideoPluginConnect.dll", // 值"./VideoPluginConnect.dll"写死
-            })
-            .then(
-              function () {
-                // 启动插件服务成功
-                oWebControl.JS_SetWindowControlCallback({
-                  // 设置消息回调
-                  cbIntegrationCallBack: that.cbIntegrationCallBack,
-                });
+          let player = this.players[0]
+          if (!player) {
+            player = this.createPlayer()
+            if (!player) return
+            this.players.push(player)
+            // 新建实例后再补一次 resize，覆盖默认 400x300
+            this._resizePlayerToContainer(player)
+          }
 
-                oWebControl.JS_CreateWnd("playWnd", video_w, video_h).then(function () {
-                  //JS_CreateWnd创建视频播放窗口，宽高可设定
-                  that.init(callback); // 创建播放实例成功后初始化
-                });
+          // 播放动作（停止成功/失败都继续播，兼容首次无流可停的场景）
+          let doPlay = () => {
+            player.JS_Play(playURL, { playURL, mode, keepDecoder: 0 }, 0).then(
+              () => {
+                console.log('通道[' + channelCode + ']播放成功')
+                // JSPlugin 播放后内部 canvas 可能重置尺寸，延迟再 resize 一次
+                this._resizePlayerToContainer(player, 500)
+                // 开启声音（需在首帧显示后，延迟确保解码已就绪）
+                setTimeout(() => {
+                  if (player.JS_OpenSound) {
+                    player.JS_OpenSound(0).then(
+                      () => console.log('声音已开启'),
+                      e => console.error('开启声音失败:', e)
+                    )
+                  }
+                }, 500)
               },
-              function () {
-                // 启动插件服务失败
-                console.log('启动插件服务失败');
-              }
-            );
-        },
-        cbConnectError: function () {
-          // 创建WebControl实例失败
-          oWebControl = null;
-          $("#playWnd").html("插件未启动，正在尝试启动，请稍候...");
-          WebControl.JS_WakeUp("VideoWebPlugin://"); // 程序未启动时执行error函数，采用wakeup来启动程序
-          initCount++;
-          if (initCount < 3) {
-            setTimeout(function () {
-              that.initPlugin();
-            }, 3000);
-          } else {
-            $("#playWnd").html("插件启动失败，请检查插件是否安装！");
+              e => console.error('通道[' + channelCode + ']播放失败:', e)
+            )
           }
-        },
-        cbConnectClose: function (bNormalClose) {
-          // 异常断开：bNormalClose = false
-          // JS_Disconnect正常断开：bNormalClose = true
-          oWebControl = null;
-          $("#playWnd").html("插件未启动，正在尝试启动，请稍候...");
-          WebControl.JS_WakeUp("VideoWebPlugin://");
-          initCount++;
-          if (initCount < 3) {
-            setTimeout(function () {
-              that.initPlugin();
-            }, 3000);
+          if (player.JS_Stop) {
+            player.JS_Stop(0).then(doPlay, doPlay)
           } else {
-            $("#playWnd").html("插件启动失败，请检查插件是否安装！");
+            doPlay()
           }
-        },
-      });
-    },
-    // 推送消息
-    cbIntegrationCallBack(oData) {
-      // showCBInfo(JSON.stringify(oData.responseMsg));
-      console.log(oData.responseMsg);
-
-      // 改变视频布局时
-      if (oData.responseMsg.msg.layout == "2x2") {
-
-        new Promise((res, rej) => {
-          // 停止当前播放的视频
-          this.indexCodeList.forEach((cameraIndexCode, index) => {
-            let wndId = index + 1; // 假设窗口序号从 1 开始
-            oWebControl.JS_RequestInterface({
-              funcName: "stopPreview",
-              argument: JSON.stringify({
-                cameraIndexCode: cameraIndexCode.trim(), // 监控点编号
-                wndId: wndId, // 窗口序号
-              }),
-            });
-
-            if (index == this.indexCodeList.length - 1) {
-              res()
-            }
-
-          });
-        }).then(res => {
-          // 重新播放视频
-          this.indexCodeList.forEach((cameraIndexCode, index) => {
-            let streamMode = 0; // 主子码流标识：0-主码流，1-子码流
-            let ezvizDirect = 0; // 主子码流标识：0-主码流，1-子码流
-            let transMode = 1; // 传输协议：0-UDP，1-TCP
-            let cascade = 1; // 传输协议：0-UDP，1-TCP
-            let gpuMode = 0; // 是否启用GPU硬解，0-不启用，1-启用
-            let wndId = index; // 播放窗口序号，根据索引设置
-
-            oWebControl.JS_RequestInterface({
-              funcName: "startPreview",
-              argument: JSON.stringify({
-                cameraIndexCode: cameraIndexCode.trim(), // 监控点编号，去除多余空格
-                streamMode: streamMode, // 主子码流标识
-                transMode: transMode, // 传输协议
-                gpuMode: gpuMode, // 是否开启GPU硬解
-                wndId: wndId + 1, // 窗口序号
-                ezvizDirect: ezvizDirect, // 可指定播放窗口
-                cascade: cascade, // 可指定播放窗口
-              }),
-            });
-          })
-        })
-
-
-
+        }
+      } catch (err) {
+        console.error('获取通道[' + channelCode + ']播放地址失败:', err)
       }
     },
-    // 初始化
-    init(callback) {
-      let that = this;
-      this.getPubKey(function () {
 
-        ////////////////////////////////// 请自行修改以下变量值	////////////////////////////////////
-        var appkey = "24262347"; //综合安防管理平台提供的appkey，必填
-        var secret = "n7FX9C2iFO3sJtNnZxXe"; //综合安防管理平台提供的secret，必填
-        // var secret = that.setEncrypt("mOzzYGJZBuhOwhw2394r"); //综合安防管理平台提供的secret，必填
-        var ip = "211.142.13.13"; //综合安防管理平台IP地址，必填
-        var playMode = 0; //初始播放模式：0-预览，1-回放
-        var port = 50443; //综合安防管理平台端口，若启用HTTPS协议，默认443
-        var snapDir = "D:\\Snap"; //抓图存储路径
-        var videoDir = "D:\\Video"; //紧急录像或录像剪辑存储路径
-        var layout = "1x1"; //playMode指定模式的布局
-        var language = "zh_CN";
-        var reconnectDuration = 5;
-        var toolBarButtonIDs =
-          "2048,2049,2050,2304,2306,2305,2307,2308,2309,4096,4608,4097,4099,4098,4609,4100";
-        var reconnectTimes = 5;
-        var enableHTTPS = 1; //是否启用HTTPS协议与综合安防管理平台交互，这里总是填1
-        // var encryptedFields = "secret"; //加密字段，默认加密领域为secret
-        var showToolbar = 1; //是否显示工具栏，0-不显示，非0-显示
-        var showSmart = 0; //是否显示智能信息（如配置移动侦测后画面上的线框），0-不显示，非0-显示
-        var buttonIDs =
-          "0,16,256,257,258,259,260,512,513,514,515,516,517,768,769"; //自定义工具条按钮
-        ////////////////////////////////// 请自行修改以上变量值	////////////////////////////////////
-        oWebControl
-          .JS_RequestInterface({
-            argument: {
-              appkey: "24262347",
-              ip: "211.142.13.13",
-              port: 50443,
-              secret: "n7FX9C2iFO3sJtNnZxXe",
-              enableHTTPS: 1,
-              language: "zh_CN",
-              layout: "1x1",
-              playMode: that.type,
-              reconnectDuration: 5,
-              reconnectTimes: 5,
-              showSmart: 0,
-              showToolbar: 1,
-              toolBarButtonIDs:
-                "2048,2049,2050,2304,2306,2305,2307,2308,2309,4096,4608,4097,4099,4098,4609,4100",
-              snapDir: "D:/snap",
-              videoDir: "D:/video",
-            },
-            funcName: "init",
-          })
-          .then(function (oData) {
-            oWebControl.JS_Resize(video_w, video_h); // 初始化后resize一次，规避firefox下首次显示窗口后插件窗口未与DIV窗口重合问题
-            if (callback) {
-              callback()
-            }
-          });
-      });
+    // 通道下拉切换
+    changeChannelId(channelCode) {
+      this.playChannel(channelCode)
     },
-    //获取公钥
-    getPubKey(callback) {
-      oWebControl
-        .JS_RequestInterface({
-          funcName: "getRSAPubKey",
-          argument: JSON.stringify({
-            keyLength: 1024,
-          }),
-        })
-        .then(function (oData) {
-          console.log(oData);
-          if (oData.responseMsg.data) {
-            pubKey = oData.responseMsg.data;
-            callback();
-          }
-        });
+
+    // 开始对讲
+    talkStart() {
+      const player = this.players[0]
+      if (!player || !this.talkUrl) return
+      player.JS_StartTalk(this.talkUrl, {}).then(
+        () => { console.log('talkStart success') },
+        e => { console.error('talkStart failed:', e) }
+      )
     },
-    //RSA加密
-    setEncrypt(value) {
-      var encrypt = new JSEncrypt();
-      encrypt.setPublicKey(pubKey);
-      return encrypt.encrypt(value);
+
+    // 停止对讲
+    talkStop() {
+      const player = this.players[0]
+      if (!player) return
+      player.JS_StopTalk().then(
+        () => { console.log('talkStop success') },
+        e => { console.error('talkStop failed:', e) }
+      )
     },
-    beforeClose() {
-    },
+
     setCloseDialog() {
       this.$emit("update:show", false);
-      // this.isShow = false
       this.$set(this, 'isShow', false)
       sessionStorage.setItem('closeVideo', true)
-      oWebControl?.JS_RequestInterface({
-        funcName: "stopAllPreview",
-      });
-      if (oWebControl) {
-        oWebControl.JS_HideWnd(); // 先让窗口隐藏，规避可能的插件窗口滞后于浏览器消失问题
-        oWebControl.JS_Disconnect().then(
-          function () {
-            // 断开与插件服务连接成功
-            // console.log(`1----------------`)
-          },
-          function () {
-            // 断开与插件服务连接失败
-            // console.log(`2----------------`)
-          }
-        );
-      }
-      oWebControl = null;
+      this.talkUrl = ''
+      // 停止并销毁所有播放器实例
+      this.destroyPlayers()
     },
   },
   beforeDestroy() {
-    if (oWebControl) {
-      oWebControl.JS_HideWnd(); // 先让窗口隐藏，规避可能的插件窗口滞后于浏览器消失问题
-      oWebControl.JS_Disconnect().then(
-        function () {
-          // 断开与插件服务连接成功
-        },
-        function () {
-          // 断开与插件服务连接失败
-        }
-      );
-      oWebControl = null;
-    }
+    window.removeEventListener('resize', this.handleResize)
+    this.destroyPlayers()
   },
 };
 </script>
@@ -655,7 +468,6 @@ export default {
 .type_popper.el-select-dropdown.el-popper {
   top: 10px !important;
 }
-
 
 .type_popper.el-select-dropdown.el-popper .popper__arrow {
   top: 102% !important;
@@ -668,14 +480,15 @@ export default {
   background-color: rgba(255, 255, 255, 0.1) !important;
 
   .el-dialog {
-    background-color: rgba(255, 255, 255, 0);
-    background-image: url('../../assets/images/v1.6_home/video_kuang.png');
-    background-size: 100% 100%;
-    background-repeat: no-repeat;
+      background-color: rgba(255, 255, 255, 0);
+      background-image: url("../../assets/images/v1.6_home/video_kuang.png");
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
+      height: 80vh;
+      display: flex;
+      flex-direction: column;
 
     .el-dialog__header {
-      // height: 0;
-      // padding: 0;
       padding-top: 30px;
       padding-bottom: 0;
 
@@ -686,26 +499,29 @@ export default {
 
         .title-text {
           font-size: 16px;
-          color: #FFFFFF;
+          color: #ffffff;
           font-weight: bold;
         }
 
         .title-close {
           border-radius: 50%;
-          border: 1px solid #2F7EF5;
-          color: #2F7EF5;
+          border: 1px solid #2f7ef5;
+          color: #2f7ef5;
           padding: 0 5px;
           text-align: center;
           cursor: pointer;
         }
       }
-
-
     }
 
     .el-dialog__body {
       padding: 10px 20px;
       color: #a8c0e1;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
 
       .title_info {
         color: #fff;
@@ -720,7 +536,7 @@ export default {
 
         .right {
           border-radius: 999px;
-          background-image: url('../../assets/images/v1.6_home/type_name.png');
+          background-image: url("../../assets/images/v1.6_home/type_name.png");
           background-size: 100% 100%;
           background-repeat: no-repeat;
           padding: 4px 12px;
@@ -734,10 +550,8 @@ export default {
           display: flex;
           justify-content: space-between;
           font-size: 16px;
-          border-bottom: 1px solid rgba(255, 255, 255, .2);
+          border-bottom: 1px solid rgba(255, 255, 255, 0.2);
           padding-bottom: 8px;
-
-
         }
 
         .item_list {
@@ -785,19 +599,40 @@ export default {
           margin-right: 8px;
         }
       }
-
     }
   }
-
 }
 
 .container {
-
   .playWnd {
     margin: 0;
     width: 900px;
     height: 600px;
+  }
 
+  // 单画面播放容器，撑满弹窗 body 剩余空间
+  .player-wrap {
+    position: relative;
+    margin: 15px auto 0;
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    background: #000;
+  }
+
+  // JSPlugin 单画面挂载点，撑满 .player-wrap
+  .playWnd-single {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  // 通道下拉，悬浮在画面右上角
+  .controller_box {
+    margin-bottom:10px;
+    z-index: 10;
   }
 }
 </style>

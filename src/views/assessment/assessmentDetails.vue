@@ -82,7 +82,7 @@ export default {
     mounted() {
         let strY = this.$route.query.time.split('-')[0] + '年'
         let strM = this.$route.query.quarterlyName || (this.$route.query.time.split('-')[1] ? this.$route.query.time.split('-')[1] + '月' : '')
-        this.totalTitle = strY + strM + this.$route.query.deptName + '考核统计'
+        this.totalTitle = strY + strM + this.$route.query.deptName + (this.$route.query.type=='static'?'考核统计':'数据统计')
         this.getData(this.$route.query.type)
     },
 

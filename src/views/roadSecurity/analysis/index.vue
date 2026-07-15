@@ -36,7 +36,7 @@
                     </el-col>
                     <el-col :span="14">
 
-                        <ParamsCard @parentQueryFn="getData"></ParamsCard>
+                        <ParamsCard @parentQueryFn="getData" :timeType="1"></ParamsCard>
                     </el-col>
 
                 </el-row>
@@ -65,7 +65,7 @@
                     <span class="c_h_look" @click="lookBaseData">查看详情</span>
                 </div>
                 <div class="t_l_box">
-                    <div class="t_l_b_one">
+                    <div class="t_l_b_one t_l_b_two">
                         <div class="little_title">调度任务信息</div>
                         <div class="dispatch_Order">
                             <div class="d_o_box">
@@ -169,56 +169,73 @@
                         <div class="dispatch_Num">
                             <div class="arrow"></div>
                             <div class="d_n_order">
-                                <h4 style="margin: 0;">未开始巡查任务数</h4>
-                                <div class="num_box" style="margin-top: 14px;"><span class="num">{{ baseData.wksCount ||
+                                <h4 style="margin: 0;">未开始巡查数</h4>
+                                <div class="num_box" style="margin-top: 14px;"><span class="num">{{ baseData.newWksCount ||
                 0 }}</span>个</div>
                             </div>
-                            <div class="d_n_order">
+                            <!-- <div class="d_n_order">
                                 <h4 style="margin: 0;">已开始巡查任务数</h4>
                                 <div class="num_box" style="margin-top: 14px;"><span class="num">{{ baseData.yksCount ||
                 0 }}</span>个</div>
+                            </div> -->
+
+                               <div class="d_n_order">
+                                <h4 style="margin: 0;">进行中巡查数</h4>
+                                <div class="num_box" style="margin-top: 14px;"><span class="num">{{ baseData.jxzCount || 0 }}</span>个</div>
+                            </div>
+
+                               <div class="d_n_order">
+                                <h4 style="margin: 0;">已完结巡查数</h4>
+                                <div class="num_box" style="margin-top: 14px;"><span class="num">{{ baseData.ywjCount ||  0 }}</span>个</div>
                             </div>
                         </div>
                     </div>
                     <div class="t_l_b_one">
                         <div class="little_title">巡查里程信息</div>
                         <div class="dispatch_Total">
-                            <h4 style="margin: 0;">总巡查里程数</h4>
-                            <div class="num_box" style="margin-top: 14px;"><span class="num">{{ baseData.totalMileage ||
+                            <!-- 总巡查里程数  -->
+                            <h4 style="margin: 0;">已完成巡查里程数</h4>
+                           <div class="num_box" style="margin-top: 14px;"><span class="num">{{ baseData.totalMileage ||
                 0 }}</span>公里</div>
-                            <div class="num_box">同比：<span class="num_compare"
-                                    :style="{ color: baseData.totalMileageYOY > 0 ? 'red' : 'green' }">{{ baseData.totalMileageYOY
+                                           <div class="num_box">同比：<span class="num_compare"
+                                    :style="{ color: baseData.ywcMileageYOY > 0 ? 'red' : 'green' }">{{ baseData.ywcMileageYOY
                 || 0 }}%
                                     <img src="@/assets/icons/to-top-red.png" style="width: 16px;height: 16px;"
-                                        v-if="baseData.totalMileageYOY > 0" />
+                                        v-if="baseData.ywcMileageYOY > 0" />
                                     <img src="@/assets/icons/to-top-green.png" style="width: 16px;height: 16px;"
                                         v-else />
 
                                 </span>
                             </div>
                             <div class="num_box">环比：<span class="num_compare"
-                                    :style="{ color: baseData.totalMileageMOM > 0 ? 'red' : 'green' }">{{baseData.totalMileageMOM
+                                    :style="{ color: baseData.ywcMileageMOM > 0 ? 'red' : 'green' }">{{baseData.ywcMileageMOM
                                     || 0}}%
                                     <img src="@/assets/icons/to-top-red.png" style="width: 16px;height: 16px;"
-                                        v-if="baseData.totalMileageMOM > 0" />
+                                        v-if="baseData.ywcMileageMOM > 0" />
                                     <img src="@/assets/icons/to-top-green.png" style="width: 16px;height: 16px;"
                                         v-else />
 
                                 </span></div>
                         </div>
-                        <div class="dispatch_Num">
+                         <!--<div class="dispatch_Num">
                             <div class="arrow" style="left:20%"></div>
-                            <!-- <div class="d_n_order">
+                            <div class="d_n_order">
                                 <h4 style="margin: 0;">未完成巡查里程数</h4>
                                 <div class="num_box" style="margin-top: 14px;"><span class="num">{{baseData.wwcMileage
                                         || 0}}</span>公里</div>
-                            </div> -->
-                            <div class="d_n_order">
+                            </div> 
+                           <div class="d_n_order">
                                 <h4 style="margin: 0;">已完成巡查里程数</h4>
                                 <div class="num_box" style="margin-top: 14px;"><span class="num">{{baseData.ywcMileage
                                         || 0}}</span>公里</div>
+                            </div> 
+
+                              <div class="d_n_order">
+                           
                             </div>
-                        </div>
+
+
+                        </div>-->
                     </div>
                 </div>
             </div>
@@ -709,7 +726,7 @@ export default {
                         position: relative;
                         display: flex;
                         align-items: center;
-                        justify-content: space-evenly;
+                        justify-content: space-between;
                         padding: 10px 8px;
                         margin-top: 18px;
                         width: 100%;
@@ -739,15 +756,16 @@ export default {
 
                     .dispatch_Total {
                         padding: 10px 16px;
-                        margin-top: 16px;
+                        margin-top: 56px;
                         width: 100%;
                         height: 130px;
                         border-radius: 4px 4px 4px 4px;
-                        border: 1px solid #E4E4E4;
+                        // border: 1px solid #E4E4E4;
                     }
                 }
 
                 .t_l_b_two {
+                    flex: 1.9!important;
                     margin: 0 14px;
                 }
             }

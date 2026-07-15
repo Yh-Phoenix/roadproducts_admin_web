@@ -104,7 +104,7 @@
 
                                 <span>
                                     <!-- 天气：{{ item.rescueCost && item.rescueCost.weatherTypeName }} -->
-                                    费用上浮：{{ currentCostList[index] && currentCostList[index].weatherTypeName }}
+                                  费用上浮：{{ currentCostList[index] && currentCostList[index].weatherTypeName? currentCostList[index].weatherTypeName : '' }}
 
                                 </span>
 
@@ -352,7 +352,8 @@ export default {
                 this.detailInfo.rescueVehicleList.map(item => {
 
                     this.detailInfo.rescueCostList?.map(t => {
-                        if (item.rescuedWreckerNumber == t.carOwnerPlate) {
+                            console.log(item.rescuedWreckerNumber == t.carOwnerPlate,item.rescuedWreckerNumber ,t.carOwnerPlate);
+                        if (item.rescuedWreckerNumber.indexOf(t.carOwnerPlate) !=-1) {
                             console.log(t, '@@@@@@');
                             getCalculateCosts(t).then(res => {
                                 this.currentCostList.push({ ...t, ...res.data, totalCost: t.totalCost }) //由于这个接口计算没有考虑空驶费用为0的 所以还是用rescueCostList的总费用

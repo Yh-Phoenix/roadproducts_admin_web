@@ -205,6 +205,16 @@ export function getPlayStart(data) {
   })
 }
 
+
+// 路保h5获取播放地址
+export function getPreviewURLs(data) {
+  return request({
+    url: `/api/video/v1/cameras/previewURLs`,
+    method: 'post',
+    data
+  })
+}
+
 // 控制云台
 export function ptzControl(url,data) {
   return request({
@@ -286,4 +296,10 @@ export function changeTime(data){
 }
 
 
-
+// 汛期推送
+export function pushFloodSeason(id) {
+  return request({
+    url: `/roadProducts/tReportRoadInfo/pushFloodSeason/${JSON.parse(id)}`,
+    method: 'get',
+  })
+}

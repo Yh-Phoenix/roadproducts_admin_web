@@ -51,7 +51,8 @@ export default {
     data() {
         return {
             formInline: {
-                year:moment(new Date()).format('yyyy')
+                // year:moment(new Date()).format('yyyy')
+                year:'2026'
             },
             depList: [],
             // 表格配置
@@ -102,7 +103,7 @@ export default {
                 },
             ],
             // 日期集合 
-            dateList: [2023,2024,2025],
+            dateList: [2023,2024,2025,2026],
         };
     },
 
@@ -115,7 +116,7 @@ export default {
     },
 
     mounted() {
-
+        // this.dateList
         this.getData()
     },
 

@@ -25,15 +25,14 @@
             <el-col :span="3">
               <el-form-item label="" prop="companyId">
                 <el-select v-model="formInline.companyId" clearable placeholder="请选择单位名称" @change="deptTreeChange">
-                  <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName"
-                    :value="item.deptId"></el-option>
+                  <el-option v-for="item in depList" :key="item.deptId" :label="item.deptName" :value="item.deptId"></el-option>
                 </el-select>
               </el-form-item>
             </el-col>
             <el-col :span="3">
               <el-form-item label="" prop="orgId">
-                <el-cascader :show-all-levels="false" placeholder="请选择部门名称" :key="cascaderKey" :options="orgList"
-                  @change="handleChange" :props="{ value: 'id' }" ref="cascader"></el-cascader>
+                <el-cascader :show-all-levels="false" placeholder="请选择部门名称" :key="cascaderKey" :options="orgList" @change="handleChange"
+                  :props="{ value: 'id' }" ref="cascader"></el-cascader>
               </el-form-item>
             </el-col>
 
@@ -59,21 +58,28 @@
             <el-col :span="3">
               <el-form-item label="" prop="status">
                 <el-select v-model="formInline.status" clearable placeholder="请选择任务状态" @change="statusChange">
-                  <el-option v-for="item in statusOpt" :key="item.dictValue" :label="item.dictLabel"
-                    :value="item.dictValue"></el-option>
+                  <el-option v-for="item in statusOpt" :key="item.dictValue" :label="item.dictLabel" :value="item.dictValue"></el-option>
                 </el-select>
               </el-form-item>
             </el-col>
-
 
             <el-col :span="3">
               <el-form-item label="" prop="hasAbnormal">
                 <el-select v-model="formInline.hasAbnormal" clearable placeholder="请选择是否有异常情况">
-                  <el-option v-for="item in abnormalList" :key="item.value" :label="item.label"
-                    :value="item.value"></el-option>
+                  <el-option v-for="item in abnormalList" :key="item.value" :label="item.label" :value="item.value"></el-option>
                 </el-select>
               </el-form-item>
             </el-col>
+
+                   <el-col :span="3">
+              <el-form-item label="" prop="isFloodSeason">
+                <el-select v-model="formInline.isFloodSeason" clearable placeholder="请选择是否汛期推送">
+                  <el-option v-for="item in abnormalList" :key="item.value" :label="item.label" :value="item.value"></el-option>
+                </el-select>
+              </el-form-item>
+            </el-col>
+
+
             <el-col :span="3">
               <el-form-item label="" prop="isMendData">
                 <el-select v-model="formInline.isMendData" clearable placeholder="是否补录">
@@ -86,19 +92,19 @@
             <el-col :span="3">
               <el-form-item label="" prop="isMendData">
                 <el-select v-model="formInline.submitMaintenanceSystem" clearable placeholder="是否推送养护">
-                  <el-option   label="是" :value="1"></el-option>
-                  <el-option   label="否" :value="0"></el-option>
+                  <el-option label="是" :value="1"></el-option>
+                  <el-option label="否" :value="0"></el-option>
                 </el-select>
 
               </el-form-item>
             </el-col>
-             <el-col :span="3">
+            <el-col :span="3">
               <el-form-item label="" prop="isMendData">
                 <el-select v-model="formInline.processingStatus" clearable placeholder="养护状态">
-                  <el-option   label="无" :value="0"></el-option>
-                  <el-option   label="开始实施" :value="1"></el-option>
-                  <el-option   label="已完工" :value="2"></el-option>
-                  <el-option   label="已验收" :value="3"></el-option>
+                  <el-option label="无" :value="0"></el-option>
+                  <el-option label="开始实施" :value="1"></el-option>
+                  <el-option label="已完工" :value="2"></el-option>
+                  <el-option label="已验收" :value="3"></el-option>
                 </el-select>
 
               </el-form-item>
@@ -109,11 +115,11 @@
                 <el-radio v-model="formInline.timeType" label="YEAR">本年</el-radio>
                 <el-radio v-model="formInline.timeType" label="CUSTOM">自定义</el-radio>
 
-                <el-date-picker :disabled="formInline.timeType != 'CUSTOM'" style="width: 150px;margin-right: 8px;"
-                  v-model="xcdate[0]" type="datetime" placeholder="开始日期">
+                <el-date-picker :disabled="formInline.timeType != 'CUSTOM'" style="width: 150px;margin-right: 8px;" v-model="xcdate[0]" type="datetime"
+                  placeholder="开始日期">
                 </el-date-picker>
-                <el-date-picker :disabled="formInline.timeType != 'CUSTOM'" style="width: 150px;margin-right: 8px;"
-                  v-model="xcdate[1]" type="datetime" placeholder="结束日期">
+                <el-date-picker :disabled="formInline.timeType != 'CUSTOM'" style="width: 150px;margin-right: 8px;" v-model="xcdate[1]" type="datetime"
+                  placeholder="结束日期">
                 </el-date-picker>
 
               </el-form-item>
@@ -155,16 +161,12 @@
             </el-col>
           </el-row>
 
-
-
-
           <el-row style="width: 50%;margin-bottom: 10px;">
             <el-col :span="3">
               <el-button type="primary" @click="addNew" v-hasPermi="['roadSecurity:query:add']">添加</el-button>
             </el-col>
             <el-col :span="3">
-              <el-button type="primary" @click="handleDelete(deleteList)"
-                v-hasPermi="['roadSecurity:query:delete']">删除</el-button>
+              <el-button type="primary" @click="handleDelete(deleteList)" v-hasPermi="['roadSecurity:query:delete']">删除</el-button>
             </el-col>
             <el-col :span="3">
               <el-button type="primary" @click="exportDoc" v-hasPermi="['roadSecurity:query:export']">导出</el-button>
@@ -188,16 +190,15 @@
       </div>
       <!-- 表格数据 -->
       <div>
-        <vxe-grid highlight-hover-row stripe border max-height="700" :loading="table.loading" :columns="columns"
-          :data="table.datas" @sort-change="sortChange" :sort-config="{ remote: true }"
-          @checkbox-change="checkboxChange" @checkbox-all="selectAllCheckboxChange" class="mytable-scrollbar">
+        <vxe-grid highlight-hover-row stripe border max-height="700" :loading="table.loading" :columns="columns" :data="table.datas" @sort-change="sortChange"
+          :sort-config="{ remote: true }" @checkbox-change="checkboxChange" @checkbox-all="selectAllCheckboxChange" class="mytable-scrollbar">
           <template #endMileage="{ row }">
             {{ row.status == 1 || row.status == 2 ? '-' : row.endMileage }}
           </template>
           <template #zh="{ row }">
             {{ row.zh || '-' }}
           </template>
-          
+
           <template #hasConserve="{ row }">
             {{ row.hasConserve ? '是' : '-' }}
           </template>
@@ -212,38 +213,46 @@
           </template>
           <template #option="{ row }">
             <el-row>
-              <el-col :span="8">
+              <el-col :span="6">
                 <el-button type="text" @click="handleDetail(row, 'info')">查看</el-button>
               </el-col>
-              <el-col :span="8" v-if="[0, 1, 2, 5].includes(Number(row.status))">
+              <el-col :span="6" v-if="[0, 1, 2, 5].includes(Number(row.status))">
                 <el-button v-hasPermi="['roadSecurity:query:edit']" type="text" @click="handleEdit(row)">修改</el-button>
               </el-col>
-              <el-col :span="8" v-if="[0].includes(Number(row.status))">
+              <el-col :span="6" v-if="[0].includes(Number(row.status))">
                 <el-button type="text" @click="handleDel(row)" v-hasPermi="['roadSecurity:query:cancel']">取消</el-button>
               </el-col>
-              <div class="el-button--text el-button" @click="handlePrint(row)"
-              v-if="[4].includes(Number(row.status))">打印</div>
-              <el-col :span="8" v-if="row.status == '4' && isReturnBtn">
+              <el-col :span="6" v-if="[4].includes(Number(row.status))">
+  <!-- <div class="el-button--text el-button" @click="handlePrint(row)" >打印</div> -->
+   <el-button type="text" @click="handlePrint(row)" >打印</el-button>
+              </el-col>
+            
+              <el-col :span="6" v-if="row.status == '4' && isReturnBtn">
                 <el-button type="text" @click="handleFallback(row)">回退</el-button>
               </el-col>
-              <el-col :span="8"
-                v-if="row.status == '4' && row.isMendData == 1 && (!row.mendDataReviewStatus || row.mendDataReviewStatus == 3)">
+
+              <el-col :span="6" v-if="row.status == '4' && row.isMendData == 1 && (!row.mendDataReviewStatus || row.mendDataReviewStatus == 3)">
                 <el-button @click="toRecord(row)" type="text">补录材料</el-button>
               </el-col>
-              <el-col :span="8" v-if="row.isMendData && row.mendDataReviewStatus == 1 && isJtSh">
+              <el-col :span="6" v-if="row.isMendData && row.mendDataReviewStatus == 1 && isJtSh">
                 <el-button @click="handleDetail(row, 'audit')" type="text">补录审核</el-button>
               </el-col>
-              <el-col :span="8" v-if="row.updateTimeStatus == 1">
+              <el-col :span="6" v-if="row.updateTimeStatus == 1">
                 <el-button @click="openChangeDialog(row)" type="text">时间修改</el-button>
               </el-col>
+
+              <el-col :span="6" v-if="row.status == '4'&&roles=='admin'">            
+                <el-button @click="handleFlood(row)" type="text">汛期推送</el-button>
+              </el-col>
+
               <!-- <el-col :span="8" v-if="row.status == '3'">
                 <el-button v-hasPermi="['roadSecurity:query:approval']" type="text"
                   @click="handleDetail(row, 'edit')">审核</el-button>
               </el-col> -->
-              <div class="el-button--medium el-button--text el-button" @click="handleDetail(row, 'edit')"
-                v-hasPermi="['roadSecurity:query:approval']" >
-                <div v-if="[3].includes(Number(row.status))">审批</div>
+              <div class="el-button--medium el-button--text el-button" @click="handleDetail(row, 'edit')" v-hasPermi="['roadSecurity:query:approval']" v-if="[3].includes(Number(row.status))">
+                <div >审批</div>
               </div>
+
             </el-row>
           </template>
           <template #change="{ row }">
@@ -260,14 +269,12 @@
             <!-- {{ row.patrolDate }} -->
           </template>
           <template v-slot:pager>
-      <div class="app-table-pager">
-        <VxePager align="left" background :loading="table.loading" :current-page="table.page.currentPage"
-          :page-size="table.page.pageSize" :total="table.page.total"
-          :layouts="['Sizes', 'PrevPage', 'JumpNumber', 'NextPage', 'FullJump', 'Total']"
-          @page-change="handlePageChange">
-        </VxePager>
-      </div>
-    </template>
+            <div class="app-table-pager">
+              <VxePager align="left" background :loading="table.loading" :current-page="table.page.currentPage" :page-size="table.page.pageSize"
+                :total="table.page.total" :layouts="['Sizes', 'PrevPage', 'JumpNumber', 'NextPage', 'FullJump', 'Total']" @page-change="handlePageChange">
+              </VxePager>
+            </div>
+          </template>
         </vxe-grid>
         <!-- <VxePager align="left" background :loading="table.loading" :current-page="table.page.currentPage"
           :page-size="table.page.pageSize" :total="table.page.total"
@@ -296,8 +303,8 @@
       <AbnormalDetail></AbnormalDetail>
     </div>
     <recordDialog :show="addRecordDialog" :mendData="mendDataObj" @updateData="changeDialog"></recordDialog>
-    <ratioDialog :show="addRatioDialog"  @updateData="openRatio" v-if="addRatioDialog"></ratioDialog>
-    <timeDialog :show="timeShowDialog" :dataObj="timeObj"  @updateData="closeTimeDialog" @getNewList="getData" v-if="timeShowDialog"></timeDialog>
+    <ratioDialog :show="addRatioDialog" @updateData="openRatio" v-if="addRatioDialog"></ratioDialog>
+    <timeDialog :show="timeShowDialog" :dataObj="timeObj" @updateData="closeTimeDialog" @getNewList="getData" v-if="timeShowDialog"></timeDialog>
   </div>
 </template>
 
@@ -308,7 +315,8 @@ import {
   reqTReportRoadInfoRemove,
   cancelTReportRoadInfoRemove,
   gettReportRoadInfo,
-  updateTime
+  updateTime,
+  pushFloodSeason
 } from "@/api/roadSecurity/index.js";
 import {
   gettVehicleInfo,
@@ -326,10 +334,10 @@ const DispatchPatrol = () => import("./patrolType/dispatchPatrol.vue");
 const MonthReport = () => import("./MonthReport/index.vue");
 const AbnormalDetail = () => import("./abnormalDetail/index.vue")
 const recordDialog = () => import('./recordDialog.vue')
-const ratioDialog = () =>import('./ratioDialog.vue')
-const timeDialog = () =>import('./timeDialog.vue')
+const ratioDialog = () => import('./ratioDialog.vue')
+const timeDialog = () => import('./timeDialog.vue')
 export default {
-  components: { VideoPreview, DeptTree, MonthReport, FlexiblePatrol, SpecialPatrol, DispatchPatrol, AbnormalDetail, recordDialog,ratioDialog,timeDialog },
+  components: { VideoPreview, DeptTree, MonthReport, FlexiblePatrol, SpecialPatrol, DispatchPatrol, AbnormalDetail, recordDialog, ratioDialog, timeDialog },
   name: 'RoadSecurityQuery',
   watch: {
     '$route.query': {
@@ -379,14 +387,15 @@ export default {
   },
   data() {
     return {
-      timeObj:{
-        id:null,
-        qfrqTime:null,
+      roles:'',
+      timeObj: {
+        id: null,
+        qfrqTime: null,
         startTime: null,
         xczTime: null,
         endTime: null,
       },
-      timeShowDialog:false, //时间修改弹窗
+      timeShowDialog: false, //时间修改弹窗
       // 补录查询条件集合
       mendList: [
         {
@@ -401,7 +410,7 @@ export default {
         mendDataAttachList: []
       },//补录材料数据对象
       addRecordDialog: false,
-      addRatioDialog:false,
+      addRatioDialog: false,
       isReturnBtn: false,// 是否有回退按钮
       // 是否有添加权限 如果有就显示专项巡查 机动巡查
       hasAddAuthority: false,
@@ -473,7 +482,8 @@ export default {
         createEndTime: undefined,
         statusList: undefined,
         //  是否有巡查异常 0-无、1-有
-        hasAbnormal: undefined
+        hasAbnormal: undefined,
+        isFloodSeason: undefined,
       },
       xcdate: [],
       businessTypeList: [],
@@ -537,225 +547,227 @@ export default {
       },
     };
   },
-  computed:{
-    columns(){
+  computed: {
+    columns() {
       if (this.$store.state.user.userInfo.admin) {
         return [
-        { type: 'checkbox', width: 50, align: "center", fixed: "left", },
-        { type: 'seq', width: 50, title: "序号", align: "center", fixed: "left", },
-        {
-          title: "单位名称",
-          field: "companyDesc",
-          align: "center",
-          width: 150,
-          fixed: "left"
-        },
-        {
-          title: "部门名称",
-          field: "orgDesc",
-          align: "center",
-          fixed: "left",
-          width: 120,
-        },
-        {
-          title: "巡查路段",
-          field: "patrolRoadName",
-          align: "center",
-          width: 240,
-        },
-        {
-          title: "巡查车号",
-          field: "patrolNub",
-          align: "center",
-          width: 100,
-        },
-        {
-          title: "签发领导",
-          field: "signer",
-          align: "center",
-          width: 80,
-        },
-        {
-          title: "趟次名称",
-          field: "patrolTimesName",
-          align: "center",
-          width: 100,
-        },
-        {
-          title: "出车里程",
-          field: "startMileage",
-          align: "center",
-          width: 120,
-        },
-        {
-          title: "收车里程",
-          // field: "endMileage",
-          slots: { default: "endMileage" },
-          align: "center",
-          width: 120,
-        },
-        {
-          title: "是否有异常情况",
-          field: "hasAbnormal",
-          align: "center",
-          width: 120,
-        },
-        {
-          title: "桩号",
-          slots: { default: "zh" },
-          align: "center",
-          width: 120,
-        },
-        {
-          title: "巡查人员",
-          field: "patrolUserName",
-          align: "center",
-          width: 180,
-        },
-        {
-          title: "巡查时间",
-          field: "rwksTime",
-          slots: { default: "rwksTime" },
-          align: "center",
-          width: 200,
-          sortable: true,
-        },
-        {
+          { type: 'checkbox', width: 50, align: "center", fixed: "left", },
+          { type: 'seq', width: 50, title: "序号", align: "center", fixed: "left", },
+          {
+            title: "单位名称",
+            field: "companyDesc",
+            align: "center",
+            width: 150,
+            fixed: "left"
+          },
+          {
+            title: "部门名称",
+            field: "orgDesc",
+            align: "center",
+            fixed: "left",
+            width: 120,
+          },
+          {
+            title: "巡查路段",
+            field: "patrolRoadName",
+            align: "center",
+            width: 240,
+          },
+          {
+            title: "巡查车号",
+            field: "patrolNub",
+            align: "center",
+            width: 100,
+          },
+          {
+            title: "签发领导",
+            field: "signer",
+            align: "center",
+            width: 80,
+          },
+          {
+            title: "趟次名称",
+            field: "patrolTimesName",
+            align: "center",
+            width: 100,
+          },
+          {
+            title: "出车里程",
+            field: "startMileage",
+            align: "center",
+            width: 120,
+          },
+          {
+            title: "收车里程",
+            // field: "endMileage",
+            slots: { default: "endMileage" },
+            align: "center",
+            width: 120,
+          },
+          {
+            title: "是否有异常情况",
+            field: "hasAbnormal",
+            align: "center",
+            width: 120,
+          },
+          {
+            title: "桩号",
+            slots: { default: "zh" },
+            align: "center",
+            width: 120,
+          },
+          {
+            title: "巡查人员",
+            field: "patrolUserName",
+            align: "center",
+            width: 180,
+          },
+          {
+            title: "巡查时间",
+            field: "rwksTime",
+            slots: { default: "rwksTime" },
+            align: "center",
+            width: 200,
+            sortable: true,
+          },
+          {
             title: "补录修改",
             slots: { default: "change" },
             align: "center",
             fixed: "right",
             width: 120,
           },
-        {
-          title: "状态",
-          field: "statusName",
-          slots: { default: "status" },
-          align: "center",
-          width: 120,
-          fixed: "right"
-        },
-        {
-          title: "操作",
-          slots: { default: "option" },
-          align: "center",
-          width: 200,
-          fixed: "right"
-        },
-      ]
-      }else{
-         return [
-        { type: 'checkbox', width: 50, align: "center", fixed: "left", },
-        { type: 'seq', width: 50, title: "序号", align: "center", fixed: "left", },
-        {
-          title: "单位名称",
-          field: "companyDesc",
-          align: "center",
-          width: 150,
-          fixed: "left"
-        },
-        {
-          title: "部门名称",
-          field: "orgDesc",
-          align: "center",
-          fixed: "left",
-          width: 120,
-        },
-        {
-          title: "巡查路段",
-          field: "patrolRoadName",
-          align: "center",
-          width: 240,
-        },
-        {
-          title: "巡查车号",
-          field: "patrolNub",
-          align: "center",
-          width: 100,
-        },
-        {
-          title: "签发领导",
-          field: "signer",
-          align: "center",
-          width: 80,
-        },
-        {
-          title: "趟次名称",
-          field: "patrolTimesName",
-          align: "center",
-          width: 100,
-        },
-        {
-          title: "出车里程",
-          field: "startMileage",
-          align: "center",
-          width: 120,
-        },
-        {
-          title: "收车里程",
-          // field: "endMileage",
-          slots: { default: "endMileage" },
-          align: "center",
-          width: 120,
-        },
-        {
-          title: "是否有异常情况",
-          field: "hasAbnormal",
-          align: "center",
-          width: 120,
-        },
-        //  {
-        //    title: "是否推送养护",
-        //    slots: { default: "hasConserve" },
-        //    align: "center",
-        //    width: 120,
-        // },
-        //  {
-        //    title: "养护进度",
-        //    slots: { default: "conserveStatus" },
-        //    align: "center",
-        //    width: 120,
-        //  },
-        {
-          title: "桩号",
-          slots: { default: "zh" },
-          align: "center",
-          width: 120,
-        },
-        {
-          title: "巡查人员",
-          field: "patrolUserName",
-          align: "center",
-          width: 180,
-        },
-        {
-          title: "巡查时间",
-          field: "rwksTime",
-          slots: { default: "rwksTime" },
-          align: "center",
-          width: 200,
-          sortable: true,
-        },
-        {
-          title: "状态",
-          field: "statusName",
-          slots: { default: "status" },
-          align: "center",
-          width: 120,
-          fixed: "right"
-        },
-        {
-          title: "操作",
-          slots: { default: "option" },
-          align: "center",
-          width: 200,
-          fixed: "right"
-        },
-      ]
+          {
+            title: "状态",
+            field: "statusName",
+            slots: { default: "status" },
+            align: "center",
+            width: 120,
+            fixed: "right"
+          },
+          {
+            title: "操作",
+            slots: { default: "option" },
+            align: "center",
+            width: 300,
+            fixed: "right"
+          },
+        ]
+      } else {
+        return [
+          { type: 'checkbox', width: 50, align: "center", fixed: "left", },
+          { type: 'seq', width: 50, title: "序号", align: "center", fixed: "left", },
+          {
+            title: "单位名称",
+            field: "companyDesc",
+            align: "center",
+            width: 150,
+            fixed: "left"
+          },
+          {
+            title: "部门名称",
+            field: "orgDesc",
+            align: "center",
+            fixed: "left",
+            width: 120,
+          },
+          {
+            title: "巡查路段",
+            field: "patrolRoadName",
+            align: "center",
+            width: 240,
+          },
+          {
+            title: "巡查车号",
+            field: "patrolNub",
+            align: "center",
+            width: 100,
+          },
+          {
+            title: "签发领导",
+            field: "signer",
+            align: "center",
+            width: 80,
+          },
+          {
+            title: "趟次名称",
+            field: "patrolTimesName",
+            align: "center",
+            width: 100,
+          },
+          {
+            title: "出车里程",
+            field: "startMileage",
+            align: "center",
+            width: 120,
+          },
+          {
+            title: "收车里程",
+            // field: "endMileage",
+            slots: { default: "endMileage" },
+            align: "center",
+            width: 120,
+          },
+          {
+            title: "是否有异常情况",
+            field: "hasAbnormal",
+            align: "center",
+            width: 120,
+          },
+          //  {
+          //    title: "是否推送养护",
+          //    slots: { default: "hasConserve" },
+          //    align: "center",
+          //    width: 120,
+          // },
+          //  {
+          //    title: "养护进度",
+          //    slots: { default: "conserveStatus" },
+          //    align: "center",
+          //    width: 120,
+          //  },
+          {
+            title: "桩号",
+            slots: { default: "zh" },
+            align: "center",
+            width: 120,
+          },
+          {
+            title: "巡查人员",
+            field: "patrolUserName",
+            align: "center",
+            width: 180,
+          },
+          {
+            title: "巡查时间",
+            field: "rwksTime",
+            slots: { default: "rwksTime" },
+            align: "center",
+            width: 200,
+            sortable: true,
+          },
+          {
+            title: "状态",
+            field: "statusName",
+            slots: { default: "status" },
+            align: "center",
+            width: 120,
+            fixed: "right"
+          },
+          {
+            title: "操作",
+            slots: { default: "option" },
+            align: "center",
+            width: 300,
+            fixed: "right"
+          },
+        ]
       }
     }
   },
   mounted() {
+    this.roles = this.$store.getters.roles[0]
+  
     // 判断是否有回退按钮
     if (this.$store.state.user.userInfo.admin) {
       this.isReturnBtn = true
@@ -802,10 +814,10 @@ export default {
     }
   },
   methods: {
-    closeTimeDialog(){
+    closeTimeDialog() {
       this.timeShowDialog = false
     },
-    openChangeDialog(row){
+    openChangeDialog(row) {
       this.timeObj.id = row.id
       this.timeObj.qfrqTime = row.qfrqTime
       this.timeObj.startTime = row.startTime
@@ -817,7 +829,7 @@ export default {
       const res = await updateTime(n.id)
       this.getData()
     },
-    openRatio(value){
+    openRatio(value) {
       this.addRatioDialog = value
     },
     changeDialog(value) {
@@ -1244,6 +1256,24 @@ export default {
       } else {
         this.deleteList = []
       }
+    },
+    handleFlood(data) {
+   
+      this.$confirm(`此操作将推送${data.businessId}该工单, 是否继续?`, "提示", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+      })
+        .then(() => {
+          pushFloodSeason(JSON.stringify(data.id).trim()).then((res) => {
+            this.getData();
+            this.$message({
+              message: "操作成功",
+              type: "success",
+            });
+          });
+        })
+        .catch(() => { });
     }
   },
 };
@@ -1258,7 +1288,10 @@ export default {
   width: 155px;
 }
 
-::v-deep .vxe-table--render-default .col--last.col--ellipsis:not(.col--active)>.vxe-cell {
+::v-deep
+  .vxe-table--render-default
+  .col--last.col--ellipsis:not(.col--active)
+  > .vxe-cell {
   overflow: visible !important;
   white-space: normal !important;
 }

@@ -46,7 +46,7 @@
                 :columns="columns" :data="table.datas" class="mytable-scrollbar">
                 <template #option="{ row }">
                     <el-row>
-                        <el-button type="text" @click="handleDetails(row)">查看</el-button>
+                        <el-button type="text" @click="handleDetails(row,1)">查看</el-button>
                         <el-button type="text" @click="handleExport(row)">导出</el-button>
                     </el-row>
                 </template>
@@ -188,14 +188,15 @@ export default {
     },
 
     methods: {
-        handleDetails(row) {
+        handleDetails(row,custype) {
             this.$router.push({
                 path: '/assessment/assessmentDetails',
                 query: {
                     time: row.time,
                     deptName: row.deptName,
                     deptId: row.deptId,
-                    timeType:'MONTH'
+                    timeType:'MONTH',
+                    custype
                 }
             })
         },

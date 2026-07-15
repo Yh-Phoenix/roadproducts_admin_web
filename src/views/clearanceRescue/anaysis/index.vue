@@ -13,62 +13,101 @@
       </HeaderTitle>
       <div class="card_item_list">
 
-        <div class="card_item" v-for="item in basicInfo" :key="item.id">
+        <div class="card_item" :class="!!formInline.clearanceType&&index==0?'card_shrink':''" v-for="(item,index) in basicInfo" :key="item.id">
 
           <div class="item_title">
             {{ item.title }}
           </div>
 
-          <el-row style="margin-top: 8px;height:calc(100% - 20px);">
-            <el-col :span="8" class="item_col" v-for="(t, i) in item.children" :key="t.id">
-              <div class="item_label">
-                {{ t.secondTitle }}
-              </div>
-              <div class="item_label_num">
-                <b>{{ t.num1 }}</b> {{ item.unit }}
-              </div>
-              <div class="item_label_percentage" v-if="t.num4">
-                <span>占比：</span>
-                <div class="">
-                  <span>{{ t.num4 || '0' }}%</span>
+          <el-row style="margin-top: 8px;height:calc(100% - 20px); ">
+            <div v-for="(t, i) in item.children" :key="t.id">
+              <el-col :span="!formInline.clearanceType&&index==0?8:24" class="item_col"
+                v-if="(t.secondTitle=='故障任务数'&&formInline.clearanceType==2&&index==0)||(t.secondTitle=='事故任务数'&&formInline.clearanceType==1&&index==0)||(!formInline.clearanceType&&index==0)">
+                <!-- <template
+                 > -->
+                <div class="item_label">
+                  {{ t.secondTitle }}
                 </div>
-              </div>
-
-
-              <div class="item_label_percentage" v-if="t.num2 && i == 0">
-                <span>完结率：</span>
-                <div class="">
-                  <span>{{ t.num2 || '0' }}%</span>
+                <div class="item_label_num">
+                  <b>{{ t.num1 }}</b> {{ item.unit }}
                 </div>
-              </div>
-
-
-              <div class="item_label_percentage" v-if="t.num2 && i != 0">
-                <span>同比：</span>
-                <div :class="t.num2 > 0 ? 'text_red' : 'text_green'">
-                  <span>{{ t.num2 || '0' }}%</span>
-                  <img src="@/assets/icons/to-top-red.png" style="width: 16px;height: 16px;" v-if="t.num2 > 0" />
-                  <img src="@/assets/icons/to-top-green.png" style="width: 16px;height: 16px;" v-else />
+                <div class="item_label_percentage" v-if="t.num4">
+                  <span>占比：</span>
+                  <div class="">
+                    <span>{{ t.num4 || '0' }}%</span>
+                  </div>
                 </div>
-              </div>
 
-              <div class="item_label_percentage" v-if="t.num3">
-                <span>环比：</span>
-                <div :class="t.num3 > 0 ? 'text_red' : 'text_green'">
-                  <span>{{ t.num3 || '0' }}%</span>
-                  <img src="@/assets/icons/to-top-red.png" style="width: 16px;height: 16px;" v-if="t.num3 > 0" />
-                  <img src="@/assets/icons/to-top-green.png" style="width: 16px;height: 16px;" v-else />
+                <div class="item_label_percentage" v-if="t.num2 && i == 0">
+                  <span>完结率：</span>
+                  <div class="">
+                    <span>{{ t.num2 || '0' }}%</span>
+                  </div>
                 </div>
-              </div>
 
-            </el-col>
+                <div class="item_label_percentage" v-if="t.num2 && i != 0">
+                  <span>同比：</span>
+                  <div :class="t.num2 > 0 ? 'text_red' : 'text_green'">
+                    <span>{{ t.num2 || '0' }}%</span>
+                    <img src="@/assets/icons/to-top-red.png" style="width: 16px;height: 16px;" v-if="t.num2 > 0" />
+                    <img src="@/assets/icons/to-top-green.png" style="width: 16px;height: 16px;" v-else />
+                  </div>
+                </div>
 
+                <div class="item_label_percentage" v-if="t.num3">
+                  <span>环比：</span>
+                  <div :class="t.num3 > 0 ? 'text_red' : 'text_green'">
+                    <span>{{ t.num3 || '0' }}%</span>
+                    <img src="@/assets/icons/to-top-red.png" style="width: 16px;height: 16px;" v-if="t.num3 > 0" />
+                    <img src="@/assets/icons/to-top-green.png" style="width: 16px;height: 16px;" v-else />
+                  </div>
+                </div>
+                <!-- </template> -->
+              </el-col> <el-col :span="8" class="item_col" v-if="index!=0">
 
+                <div class="item_label">
+                  {{ t.secondTitle }}
+                </div>
+                <div class="item_label_num">
+                  <b>{{ t.num1 }}</b> {{ item.unit }}
+                </div>
+                <div class="item_label_percentage" v-if="t.num4">
+                  <span>占比：</span>
+                  <div class="">
+                    <span>{{ t.num4 || '0' }}%</span>
+                  </div>
+                </div>
+
+                <div class="item_label_percentage" v-if="t.num2 && i == 0">
+                  <span>完结率：</span>
+                  <div class="">
+                    <span>{{ t.num2 || '0' }}%</span>
+                  </div>
+                </div>
+
+                <div class="item_label_percentage" v-if="t.num2 && i != 0">
+                  <span>同比：</span>
+                  <div :class="t.num2 > 0 ? 'text_red' : 'text_green'">
+                    <span>{{ t.num2 || '0' }}%</span>
+                    <img src="@/assets/icons/to-top-red.png" style="width: 16px;height: 16px;" v-if="t.num2 > 0" />
+                    <img src="@/assets/icons/to-top-green.png" style="width: 16px;height: 16px;" v-else />
+                  </div>
+                </div>
+
+                <div class="item_label_percentage" v-if="t.num3">
+                  <span>环比：</span>
+                  <div :class="t.num3 > 0 ? 'text_red' : 'text_green'">
+                    <span>{{ t.num3 || '0' }}%</span>
+                    <img src="@/assets/icons/to-top-red.png" style="width: 16px;height: 16px;" v-if="t.num3 > 0" />
+                    <img src="@/assets/icons/to-top-green.png" style="width: 16px;height: 16px;" v-else />
+                  </div>
+                </div>
+              </el-col>
+
+            </div>
           </el-row>
 
-
         </div>
-
 
       </div>
     </div>
@@ -87,42 +126,40 @@
               <div class="card_item" style="display: flex;align-items: center;justify-content: space-around;">
                 <div v-for="(t, i) in pieChart" :key="t.id">
                   <div class="item_label">
-                      {{ t.secondTitle }}
-                    </div>
-                  <el-progress v-if="i == 0" style="margin: 5px 8px;" :color="'#195afc'" :stroke-width="7" :width="60"
-                    type="circle" :percentage="Number(t.num1)"></el-progress>
+                    {{ t.secondTitle }}
+                  </div>
+                  <el-progress v-if="i == 0" style="margin: 5px 8px;" :color="'#195afc'" :stroke-width="7" :width="60" type="circle"   :percentage="Number(t.num1)"
+                    >
+                    </el-progress>
 
-                  <el-progress v-if="i == 1" style="margin: 5px 8px;" :color="'#16c6c1'" :stroke-width="7" :width="60"
-                    type="circle" :percentage="Number(t.num1)"></el-progress>
-                    <div class="item_label_percentage">
-                      <span>同比：</span>
-                      <div :class="t.num2 > 0 ? 'text_red' : 'text_green'">
-                        <span>{{ t.num2 }}%</span>
-                        <img src="@/assets/icons/to-top-red.png" style="width: 16px;height: 16px;" v-if="t.num2 > 0" />
-                        <img src="@/assets/icons/to-top-green.png" style="width: 16px;height: 16px;" v-else />
-                      </div>
+                  <el-progress v-if="i == 1" style="margin: 5px 8px;" :color="'#16c6c1'" :stroke-width="7" :width="60" type="circle"
+                    :percentage="Number(t.num1)"></el-progress>
+                  <div class="item_label_percentage">
+                    <span>同比：</span>
+                    <div :class="t.num2 > 0 ? 'text_red' : 'text_green'">
+                      <span>{{ t.num2 }}%</span>
+                      <img src="@/assets/icons/to-top-red.png" style="width: 16px;height: 16px;" v-if="t.num2 > 0" />
+                      <img src="@/assets/icons/to-top-green.png" style="width: 16px;height: 16px;" v-else />
                     </div>
+                  </div>
 
-                    <div class="item_label_percentage">
-                      <span>环比：</span>
-                      <div :class="t.num3 > 0 ? 'text_red' : 'text_green'">
-                        <span> {{ t.num3 }}%</span>
-                        <img src="@/assets/icons/to-top-red.png" style="width: 16px;height: 16px;" v-if="t.num3 > 0" />
-                        <img src="@/assets/icons/to-top-green.png" style="width: 16px;height: 16px;" v-else />
-                      </div>
+                  <div class="item_label_percentage">
+                    <span>环比：</span>
+                    <div :class="t.num3 > 0 ? 'text_red' : 'text_green'">
+                      <span> {{ t.num3 }}%</span>
+                      <img src="@/assets/icons/to-top-red.png" style="width: 16px;height: 16px;" v-if="t.num3 > 0" />
+                      <img src="@/assets/icons/to-top-green.png" style="width: 16px;height: 16px;" v-else />
                     </div>
+                  </div>
                 </div>
               </div>
             </el-col>
             <el-col :span="item.span" v-for="(item, index) in efficiency" :key="item.id">
               <div class="card_item">
 
-
-
                 <div class="item_title">
                   {{ item.title }}
                 </div>
-
 
                 <el-row style="margin-top: 8px;height:calc(100% - 20px);">
                   <el-col :span="8" class="item_col item_col2" v-for="(t, i) in item.children" :key="t.id">
@@ -135,23 +172,18 @@
                     <el-progress v-if="index == 0 && i == 1" style="margin: 5px 8px;" :color="'#16c6c1'"
                       :stroke-width="7" :width="60" type="circle" :percentage="Number(t.num1)"></el-progress> -->
 
-
-
                     <div class="item_label_num" v-if="[0].includes(i) && index == 0">
                       <b>{{ t.num0 }}</b> 起
                     </div>
                     <div class="item_label_num" v-if="[0].includes(i) && index == 1">
                       <b>{{ t.num0 }}</b> 起
                     </div>
-                    <div class="item_label_percentage"
-                      v-if="(index == 0 && [0].includes(i)) || (index == 1 && [0].includes(i))">
+                    <div class="item_label_percentage" v-if="(index == 0 && [0].includes(i)) || (index == 1 && [0].includes(i))">
                       <span>占比：</span>
                       <div>
                         <span>{{ t.num1 }}%</span>
                       </div>
                     </div>
-
-
 
                     <div class="item_label_num" v-if="![0].includes(i)">
                       <b>{{ t.num1 }}</b> 分钟
@@ -177,20 +209,12 @@
 
                   </el-col>
 
-
-
-
                 </el-row>
-
 
               </div>
             </el-col>
 
-
           </el-row>
-
-
-
 
         </div>
 
@@ -235,9 +259,7 @@
 
     </el-row>
 
-
-    <el-dialog class="process_orders_dialog" :title="dialogType == 1 ? '清障救援详情' : '质效服务详情'"
-      :visible.sync="dialogVisible" width="83%">
+    <el-dialog class="process_orders_dialog" :title="dialogType == 1 ? '清障救援详情' : '质效服务详情'" :visible.sync="dialogVisible" width="83%">
       <DialogDetailed :dialogType="dialogType" />
     </el-dialog>
 
@@ -549,6 +571,8 @@ export default {
 
     // 条件查询方法
     queryFn(data) {
+
+
       this.formInline = data
       this.getData()
     },
@@ -725,6 +749,8 @@ export default {
 
       this.companyRankArr = data.companyRankings
 
+
+
       this.handleTabs(1)
 
 
@@ -744,18 +770,12 @@ export default {
 
 .process_orders_dialog ::v-deep .el-form-item {
   margin-bottom: 15px;
-
-
 }
-
 
 .clearance_anaysis {
   padding: 15px;
   background-color: #f8f8f8;
   min-height: 100vh;
-
-
-
 
   .card {
     background-color: #fff;
@@ -781,7 +801,7 @@ export default {
       font-family: Source Han Sans, Source Han Sans;
       font-weight: 400;
       font-size: 14px;
-      color: #2F7EF5;
+      color: #2f7ef5;
       line-height: 20px;
       text-align: left;
       font-style: normal;
@@ -799,7 +819,7 @@ export default {
       .tabs {
         width: 124px;
         height: 30px;
-        background: #F2F3F8;
+        background: #f2f3f8;
         display: flex;
         display: flex;
         align-items: center;
@@ -808,7 +828,7 @@ export default {
           text-align: center;
           flex: 1;
           font-size: 14px;
-          color: #4E5969;
+          color: #4e5969;
           cursor: pointer;
         }
 
@@ -817,9 +837,9 @@ export default {
           height: 26px;
           line-height: 26px;
           text-align: center;
-          background: #FFFFFF;
+          background: #ffffff;
           font-weight: 600;
-          color: #1664FF;
+          color: #1664ff;
         }
       }
     }
@@ -830,16 +850,18 @@ export default {
       box-sizing: border-box;
       font-size: 14px;
       display: flex;
-
+      .card_item.card_shrink {
+        flex: 0.3;
+      }
       .card_item {
         flex: 1;
         margin-right: 15px;
         padding: 10px;
-        height: 100%;
-        // height: 140px;
+        // height: 100%;
+        height: 170px;
         box-sizing: border-box;
         border-radius: 4px 4px 4px 4px;
-        border: 1px solid #E4E4E4;
+        border: 1px solid #e4e4e4;
 
         &:last-child {
           margin-right: 0;
@@ -850,12 +872,12 @@ export default {
           height: 100%;
 
           &:nth-child(2) {
-            border-left: 1px solid #E4E4E4;
-            border-right: 1px solid #E4E4E4;
+            border-left: 1px solid #e4e4e4;
+            border-right: 1px solid #e4e4e4;
           }
 
           &.item_col2:nth-child(2) {
-            border: none
+            border: none;
           }
 
           .item_label_percentage {
@@ -863,14 +885,14 @@ export default {
             line-height: 20px;
 
             .text_red {
-              color: #FF2E2E;
+              color: #ff2e2e;
               font-size: 14px;
               display: flex;
               align-items: center;
             }
 
             .text_green {
-              color: #1AB74A;
+              color: #1ab74a;
               font-size: 14px;
               display: flex;
               align-items: center;
@@ -931,11 +953,23 @@ export default {
           text-align: left;
           font-style: normal;
           text-transform: none;
-          display: flex,
+          display: flex;
         }
       }
     }
   }
-
 }
+
+.percentage-label {
+  font-size: 19px;
+  font-weight: 800;
+}
+
+
+ ::v-deep .el-progress__text {
+  font-size: 13px !important;
+  font-weight: 800!important;
+}
+
+
 </style>

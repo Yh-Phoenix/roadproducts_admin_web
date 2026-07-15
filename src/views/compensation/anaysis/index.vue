@@ -84,7 +84,7 @@
                                             <span class="num_compare"
                                                 :style="{ color: item.finishCompareRatio > 0 ? 'red' : 'green' }">{{
                 item.finishCompareRatio
-            }}
+            }}%
                                                 <img src="@/assets/icons/to-top-red.png"
                                                     style="width: 16px;height: 16px;"
                                                     v-if="item.finishCompareRatio > 0" />
@@ -94,7 +94,7 @@
                                         </div>
                                         <div class="num_box">环比：<span class="num_compare"
                                                 :style="{ color: item.finishCircleRatio > 0 ? 'red' : 'green' }">{{
-                item.finishCircleRatio }}
+                item.finishCircleRatio }}%
                                                 <img src="@/assets/icons/to-top-red.png"
                                                     style="width: 16px;height: 16px;"
                                                     v-if="item.finishCircleRatio > 0" />
@@ -107,7 +107,7 @@
                                                 }}</span>{{ index > 2 ? '万元' : '个' }}</div>
                                         <div class="num_box">同比：<span class="num_compare"
                                                 :style="{ color: item.unFinishedCompareRatio > 0 ? 'red' : 'green' }">{{
-                item.unFinishedCompareRatio }}
+                item.unFinishedCompareRatio }}%
                                                 <img src="@/assets/icons/to-top-red.png"
                                                     style="width: 16px;height: 16px;"
                                                     v-if="item.unFinishedCompareRatio > 0" />
@@ -116,7 +116,7 @@
                                             </span></div>
                                         <div class="num_box">环比：<span class="num_compare"
                                                 :style="{ color: item.unFinishedCircleRatio > 0 ? 'red' : 'green' }">{{
-                item.unFinishedCircleRatio }}
+                item.unFinishedCircleRatio }}%
                                                 <img src="@/assets/icons/to-top-red.png"
                                                     style="width: 16px;height: 16px;"
                                                     v-if="item.unFinishedCircleRatio > 0" />

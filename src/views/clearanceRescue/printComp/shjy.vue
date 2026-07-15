@@ -26,7 +26,7 @@
                         <td class="font_bold">通知人员</td>
                         <td colspan="2">{{ detailInfo.deptContactName }}</td>
                         <td class="font_bold">通知时间</td>
-                        <td colspan="2">{{ detailInfo.deptContactName }}</td>
+                        <td colspan="2">{{ detailInfo.schedulingTaskTime }}</td>
                     </tr>
 
                     <tr>
@@ -61,8 +61,10 @@
                     <tr>
                         <td class="font_bold">到达时间</td>
                         <td colspan="2">{{ detailInfo.yddTime }}</td>
-                        <td class="font_bold">完成时间</td>
-                        <td colspan="2">{{ detailInfo.yjsTime }}</td>
+                        <!-- <td class="font_bold">完成时间</td>
+                        <td colspan="2">{{ detailInfo.yjsTime }}  {{detailInfo.status==6&&!detailInfo.yjsTime?detailInfo.yjsTime:detailInfo.yjsTime}}</td> -->
+                         <td class="font_bold">结束时间</td>
+                        <td colspan="2">{{ detailInfo.endWorkTime }}  </td>
                     </tr>
                     <tr>
                         <td class="font_bold">托运目的地</td>

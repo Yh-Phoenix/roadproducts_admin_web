@@ -103,7 +103,7 @@ export default {
                 };
                 AMapLoader.load({
                     key: "e6ccaaf7bdcc8d83bb1dbb5f20bc0309", //申请好的 Web 端开发者 Key，首次调用 load 时必填
-                    version: "1.4.15", //指定要加载的 JS API 的版本，缺省时默认为 1.4.15
+                    version: "2.0", //指定要加载的 JS API 的版本，缺省时默认为 1.4.15
                     plugins: [
                         "AMap.Geolocation",
                         "AMap.Autocomplete",
@@ -156,8 +156,11 @@ export default {
 
             this.$nextTick(() => {
                 // 监听地图加载完成事件
-                AMap.event.addListener(this.map, 'complete', function () {
+                if(AMap.event&&AMap.event.addListener){
+ AMap.event.addListener(this.map, 'complete', function () {
                 }.bind(this));
+                }
+               
 
 
             })

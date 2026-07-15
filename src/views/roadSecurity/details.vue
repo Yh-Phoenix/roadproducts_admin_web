@@ -650,11 +650,13 @@
               </template>
             </el-table-column>
             <!-- 具体情况 -->
-            <el-table-column label="情况说明" align="center">
+            <!-- <el-table-column label="情况说明" align="center">
               <template slot-scope="scope">
                 {{ scope.row.patrolDesc }}
               </template>
-            </el-table-column>
+            </el-table-column> -->
+
+
             <!-- <el-table-column label="处理结果" align="center">
               <template slot-scope="scope">
                 <div class="over" :title="scope.row.processingResult">
@@ -686,7 +688,7 @@
             </el-table-column>
 
             <!-- 对应小程序的异常说明 -->
-            <el-table-column label="异常说明" align="center">
+            <el-table-column label="情况说明" align="center">
               <template slot-scope="scope">
                 <div class="over" :title="scope.row.patrolAnomalyDesc">
                   {{ scope.row.patrolAnomalyDesc }}
@@ -710,12 +712,49 @@
           <el-table-column label="养护巡查" align="center">
             <el-table-column width="100px" prop="inspectionIssues.problemCategoryName" label="问题大类" align="center">
             </el-table-column>
+               <el-table-column prop="time" label="时间" align="center">
+            </el-table-column>
+      <el-table-column prop="inspectionIssues.direction" label="方向" align="center">
+                <template slot-scope="scope">
+                {{ scope.row.inspectionIssues.direction == 1 ? '上行' : scope.row.inspectionIssues.direction ==
+                  2 ? '下行' : scope.row.inspectionIssues.direction == 3?'双向':'' }}
+              </template>
+            </el-table-column>
+
+                     <el-table-column label="桩号" align="center" width="180px">
+               <template slot-scope="scope">
+                <div v-if="scope.row.mileageLocationType == 0">
+                  {{ scope.row.rampCode || '' }}{{ scope.row.startZh || '' }}
+                </div>
+                <div v-else-if="scope.row.mileageLocationType == 1">
+                  <div>
+                    起点桩号:<span>{{ scope.row.rampCode || '' }}{{ scope.row.startZh || '' }}</span>
+                  </div>
+                  <div>
+                    终点桩号:<span>{{ scope.row.rampCode || '' }}{{ scope.row.endZh || '' }}</span>
+                  </div>
+                </div>
+
+                <div v-else-if="scope.row.mileageLocationType == 2">
+                  {{ scope.row.mileageDesc || '无桩号' }}
+                </div>
+
+
+              </template>
+            </el-table-column>
+        
+
+
             <el-table-column width="150px" prop="inspectionIssues.problemName" label="问题名称" align="center">
             </el-table-column>
             <el-table-column prop="inspectionIssues.contentOrCompute" label="问题描述" align="center">
             </el-table-column>
             <el-table-column prop="inspectionIssues.problemCount" label="问题数量" align="center">
             </el-table-column>
+
+   
+
+
             <el-table-column prop="inspectionIssues.areaName" label="养护工区" align="center">
             </el-table-column>
             <el-table-column label="问题程度" align="center">
@@ -1287,6 +1326,8 @@ export default {
           }
         })
       }
+
+    
       this.detailInfo = res.data;
 
 

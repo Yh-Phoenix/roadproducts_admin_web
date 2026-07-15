@@ -1,89 +1,8 @@
 <!-- 8/1换完新地图 -->
 <template>
   <div class="app_container" v-loading="loading">
-    <baidu-map class="map" style="width: 100%; height: 860px" :zoom="zoom" :scroll-wheel-zoom="true"
-      :double-click-zoom="false" :center="startPosition.lng ? startPosition : baiduMap.center" @ready="ready"
-      ref="BdMap">
-      <!-- <newPolyline :path="[...polylinePath]" stroke-color="green" :stroke-opacity="1" arrow :stroke-weight="4"
-        :icons="icons" v-if="polylinePath.length > 0">
-      </newPolyline> -->
-      <!-- 行驶中车辆图标 -->
-      <bm-marker @click="startClick" :top="true" v-if="carPosition" :position="carPosition" :icon="{
-        url: newCar,
-        size: { width: 40, height: 50 },
-      }" :offset="{ width: 2, height: -18 }"></bm-marker>
 
-      <!-- <bm-info-window :offset="{ width: 0, height: -28 }" :position="carPosition || endPosition"
-        :show="(carPosition || Boolean(endPosition.lng)) && isShowTooltip"> -->
-      <bm-info-window :offset="{ width: 0, height: -28 }"
-        :position="carPosition || (endPosition.lng && endPosition.lat) || baiduMap.center"
-        :show="[1, 2].includes(Number(info.type))">
-        <div class="overlay_xx">
-          <div style="text-align:left;padding:0 12px;height:24px;line-height:24px;background:#FF6000;color:#fff">
-            【{{
-              info.title }}】{{ info.vehcli }}
-          </div>
-          <div style="padding:0 12px;text-align:left;margin-top:4px"><i class='el-icon-caret-right'></i>任务类型：{{
-            info.typeName }}</div>
-          <div style="padding:0 12px;text-align:left;" v-if="info.type == 2 && !isShow"><i
-              class='el-icon-caret-right'></i>清障类型：{{
-                info.saveType
-              }}</div>
-          <div style="padding:0 12px;text-align:left;" v-if="isShow"><i class='el-icon-caret-right'></i>时间：{{ info.time
-          }}
-          </div>
-          <div style="padding:0 12px;text-align:left;" v-if="isShow"><i class='el-icon-caret-right'></i>速度：{{ info.speed
-            || 0
-          }}km/h</div>
-          <!-- <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>实时里程：0km</div> -->
-          <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>位置：{{
-            info.location || info.patrolRoadName
-          }}</div>
-          <div style="padding:0 12px;text-align:left;" v-if="info.type == 1 && !isShow"><i
-              class='el-icon-caret-right'></i>巡查里程：{{
-                info.driveMileage || 0
-              }}</div>
-          <div style="padding:0 12px;text-align:left;" v-if="info.type == 2 && !isShow"><i
-              class='el-icon-caret-right'></i>行驶里程：{{
-                info.totalMileage || 0
-              }}</div>
-          <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>流程节点：{{
-            info.statusName }}
-          </div>
-          <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>{{ info.type ==
-            1 ?
-            '巡查' :
-            '清障' }}人员：{{ info.usrName }}</div>
-          <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>{{ info.type ==
-            1 ?
-            '巡查' :
-            '清障' }}开始时间：{{ info.startTime }}
-          </div>
-          <div style="padding:0 12px;text-align:left;" v-if="info.type == 2 && !isShow"><i
-              class='el-icon-caret-right'></i>被救援车号：{{
-                info.bsaveCar || '-'
-              }}</div>
-          <div style="padding:0 12px;text-align:left;"><i class='el-icon-caret-right'></i>设备平台：{{
-            info.devicePlatformDesc }}
-          </div>
-          <!-- v-if="carPosition && carPosition.lng" -->
-          <div style="padding:0 12px 4px;text-align:left;">
-            <img src="@/assets/shipin.png" @click="openVideoView(info)"
-              style="width:20px;height:20px;margin: 10px 10px 0;cursor: pointer;" alt="">
-          </div>
-        </div>
-      </bm-info-window>
-      <bm-marker :top="true" :position="startPosition" :icon="{
-        url: mapStart,
-        size: { width: 36, height: 44 },
-      }" :offset="{ width: 2, height: -18 }"></bm-marker>
-      <!-- 图标点·结束 -->
-      <bm-marker :top="true" :position="endPosition" v-if="endPosition.lng && endPosition.lat" :icon="{
-        url: mapEnd,
-        size: { width: 36, height: 44 },
-      }" :offset="{ width: 2, height: -18 }"></bm-marker>
-    </baidu-map>
-
+    <div id="container"></div>
 
     <div class="tree_wrap">
       <div class="t_title1">进行中工单列表</div>
@@ -91,8 +10,7 @@
       <div class="search-input" style="display: flex; align-items: center;">
         <el-input placeholder="请输入车牌号码" prefix-icon="el-icon-search" v-model="licensePlate">
         </el-input>
-        <el-button size="mini" type="primary" round @click="searchLicensePlate"
-          style="margin-left: 10px;">搜索</el-button>
+        <el-button size="mini" type="primary" round @click="searchLicensePlate" style="margin-left: 10px;">搜索</el-button>
       </div>
 
       <div class="my-switch" style="display: flex; align-items: center;color: #222;margin: 15px 0 ;">
@@ -103,13 +21,11 @@
         </span>
       </div>
 
-
       <h5>巡查列表</h5>
-      <el-tree :default-expand-all="isLaunch" v-loading="treeLoading" node-key="id" :data="treeData.xcTree"
-        :props="defaultProps" ref="tree" class="xxx_tree" highlight-current @node-click="nodeClick">
+      <el-tree :default-expand-all="isLaunch" v-loading="treeLoading" node-key="id" :data="treeData.xcTree" :props="defaultProps" ref="tree" class="xxx_tree"
+        highlight-current @node-click="nodeClick">
         <div class="custom-tree-node" slot-scope="{ node, data }">
-          <p :style="{ opacity: data.status == 1 || !data.vehicleNo ? 1 : 0.4 }"
-            style="display: flex; align-items: center;font-size: 15px;">
+          <p :style="{ opacity: data.status == 1 || !data.vehicleNo ? 1 : 0.4 }" style="display: flex; align-items: center;font-size: 15px;">
             <i v-if="!data.vehicleNo" class="el-icon-folder"></i>
             <i v-else class="el-icon-truck"></i>
 
@@ -119,11 +35,10 @@
       </el-tree>
 
       <h5>清障列表</h5>
-      <el-tree :default-expand-all="isLaunch" v-loading="treeLoading" node-key="id" :data="treeData.qzTree"
-        :props="defaultProps" ref="tree2" class="xxx_tree" highlight-current @node-click="nodeClick2">
+      <el-tree :default-expand-all="isLaunch" v-loading="treeLoading" node-key="id" :data="treeData.qzTree" :props="defaultProps" ref="tree2" class="xxx_tree"
+        highlight-current @node-click="nodeClick2">
         <div class="custom-tree-node" slot-scope="{ node, data }">
-          <p :style="{ opacity: data.status == 1 || !data.vehicleNo ? 1 : 0.4 }"
-            style="display: flex; align-items: center;font-size: 15px;">
+          <p :style="{ opacity: data.status == 1 || !data.vehicleNo ? 1 : 0.4 }" style="display: flex; align-items: center;font-size: 15px;">
             <i v-if="!data.vehicleNo" class="el-icon-folder"></i>
             <i v-else class="el-icon-truck"></i>
 
@@ -142,13 +57,11 @@
         </template>
       </div>
 
-
       <div class="basic_information">
         <h3>基础信息</h3>
         <div class="overlay_xx">
           <div style="text-align:left;padding:0 12px;height:24px;line-height:24px;background:#FF6000;color:#fff">
-            【{{
-              info.title }}】{{ info.vehcli }}
+            【{{info.title }}】{{ info.vehcli }}
           </div>
           <div style="padding:0 12px;text-align:left;margin-top:4px"><i class='el-icon-caret-right'></i>任务类型：{{
             info.typeName }}</div>
@@ -180,8 +93,7 @@
         </div>
       </div>
 
-      <div @click="closeVideoView" class="close_icon"
-        style="position: absolute;right: 4px;top: 0px;width: 12px;height: 12px;cursor: pointer;z-index: 1;">
+      <div @click="closeVideoView" class="close_icon" style="position: absolute;right: 4px;top: 0px;width: 12px;height: 12px;cursor: pointer;z-index: 1;">
         <i class="el-icon-close"></i>
       </div>
     </div>
@@ -200,6 +112,7 @@ import {
   getVehicleTreeSelect,
   getVehicleInfoList
 } from "@/api/roadSecurity/index.js";
+import AMapLoader from "@amap/amap-jsapi-loader";
 import { getInfo } from "@/api/clearanceRescue/index.js";
 import { getFindLatestGps, searchStory, searchNow, getInWorkVehicleList } from "@/api/home.js";
 import moment from "moment";
@@ -208,11 +121,24 @@ import VideoPreview from "@/components/VideoPreview/VideoPreview";
 import {
   reqTVehicleInfoInfo,
 } from "@/api/organizationManagement";
+
+
+let map, AMap, Loca, loca, infoWindow;
+let layerIcon = []
+let playingMarkerIndex = -1  // 正在播放的车辆索引
+let playingPolylines = []    // 播放中的轨迹线
+let hiddenMarkers = []       // 隐藏的车辆标记
+
+
 export default {
   watch: {},
   components: { VideoPreview, newPolyline },
   data() {
     return {
+      dataList: [],
+      directionOffset: 0,
+
+
       polyline: null,
       zoom: 12,
       // 搜索用的车牌号码
@@ -316,12 +242,19 @@ export default {
     if (this.$route.query.status) {
       this.isShow = true
     }
-    if (this.$route.query.id && this.$route.query.type == 1) {
-      this.getRwData(this.$route.query.id, {})
-    }
-    if (this.$route.query.id && this.$route.query.type == 2) {
-      this.getQzData(this.$route.query.id, {})
-    }
+
+    // 先确保地图 SDK 加载完成，再做任何依赖 AMap 的操作，否则会报
+    // "Cannot read properties of undefined (reading 'Marker')" 等错误
+    this.initMap().then(() => {
+      if (this.$route.query.id && this.$route.query.type == 1) {
+        this.getRwData(this.$route.query.id, {})
+      }
+      if (this.$route.query.id && this.$route.query.type == 2) {
+        this.getQzData(this.$route.query.id, {})
+      }
+    }).catch(err => {
+      console.error('地图加载失败：', err)
+    })
   },
   methods: {
     ready({ BMap, map }) {
@@ -332,6 +265,8 @@ export default {
       this.isVideoPreview = false
       this.isShowTooltip = true
     },
+
+
 
     // 打开视频页面
     openVideoView(v) {
@@ -371,7 +306,8 @@ export default {
 
           this.info = info
 
-
+          console.log(789465, this.info, this.isShow, this.carData)
+          //  openInfo(this.info, markerIndex)
         }
       )
       if (!this.isShow) {
@@ -432,19 +368,19 @@ export default {
           this.info = info
 
           if (!this.isShow) {
-            if(this.info.devicePlatform !=4){
-                this.getPoition({ vehicleNum: this.carData.wreckerNumber, relationId: data, pageSize: 5000, type: 2 })
-            }else{
-              this.getPoition({ vehicleNum: this.carData.wreckerNumber, relationId: data, pageSize: 5000, type: 2, devicePlatform:this.info.devicePlatform,vehicleIndexCode:this.$route.query.vehicleIndexCode})
+            if (this.info.devicePlatform != 4) {
+              this.getPoition({ vehicleNum: this.carData.wreckerNumber, relationId: data, pageSize: 5000, type: 2 })
+            } else {
+              this.getPoition({ vehicleNum: this.carData.wreckerNumber, relationId: data, pageSize: 5000, type: 2, devicePlatform: this.info.devicePlatform, vehicleIndexCode: this.$route.query.vehicleIndexCode })
             }
             // type  1-巡查 2-清障
 
           } else {
-             if(this.info.devicePlatform !=4){
-            this.getNowPoition({ beginTime: this.carData.createTime, endTime: moment(new Date()).format('YYYY-MM-DD HH:mm:ss'), vehiclePlate: this.carData.wreckerNumber, pageSize: 5000 })
-             }else{
-               this.getNowPoition({ beginTime: this.carData.createTime, endTime: moment(new Date()).format('YYYY-MM-DD HH:mm:ss'), vehiclePlate: this.carData.wreckerNumber, pageSize: 5000, devicePlatform:this.info.devicePlatform,vehicleIndexCode:this.$route.query.vehicleIndexCode})
-             }
+            if (this.info.devicePlatform != 4) {
+              this.getNowPoition({ beginTime: this.carData.createTime, endTime: moment(new Date()).format('YYYY-MM-DD HH:mm:ss'), vehiclePlate: this.carData.wreckerNumber, pageSize: 5000 })
+            } else {
+              this.getNowPoition({ beginTime: this.carData.createTime, endTime: moment(new Date()).format('YYYY-MM-DD HH:mm:ss'), vehiclePlate: this.carData.wreckerNumber, pageSize: 5000, devicePlatform: this.info.devicePlatform, vehicleIndexCode: this.$route.query.vehicleIndexCode })
+            }
           }
 
           this.isShowTooltip = true
@@ -458,113 +394,324 @@ export default {
         this.isShowTooltip = true
       }, 0);
     },
+
+
+
+
+
+
+
+
+
+
+
+
     //   获取历史轨迹坐标点
     async getPoition(data) {
+      // 地图 SDK 尚未加载完成时直接返回，避免 new AMap.Marker 报错
+      if (typeof AMap === 'undefined' || !map) {
+        this.$message.warning("地图加载中，请稍后再试");
+        return;
+      }
+      this.loading = true
+      let that = this;
       this.loading = true
       this.polylinePath = []
-      if (this.polyline) {
-        this.$refs.BdMap.map.removeOverlay(this.polyline);  // 移除上一个 Polyline
+      playingMarkerIndex = 0;
+      if (layerIcon && layerIcon.length) {
+        layerIcon.forEach((marker, i) => {
+          marker.hide();
+          hiddenMarkers.push(i);
+        });
       }
-      let arr = []
-      this.info.time = this.carData.yjsTime
+
+
+
+
       await searchStory(data).then(
         res => {
-          if (res.rows.length > 0) {
-            // 去除卡屏数据
-            if (res.rows.length > 0) {
-              res.rows = res.rows.filter(i => i.longitude > 1 && i.latitude > 1)
-            }
-            // 速度拿最后一个数据的
-            this.info.speed = res.rows[res.rows.length - 1]?.speed
-            this.startPosition = { lng: Number(res.rows[0].longitude), lat: Number(res.rows[0].latitude) }
-            this.endPosition = { lng: Number(res.rows[res.rows.length - 1].longitude), lat: Number(res.rows[res.rows.length - 1].latitude) }
-          }
-          res.rows.map((item) => {
-            if (item.latitude && item.longitude)
-              // arr.push({ lng: Number(item.longitude), lat: Number(item.latitude) })
-              arr.push(new this.BMap.Point(Number(item.longitude), Number(item.latitude)))
-          })
-          if (arr.length == 0) {
-            this.$message.warning("当前工单没有历史轨迹！")
-            // this.endPosition = { lng: null, lat: null }
-          } else {
 
-            this.polylinePath = arr
-            if (this.polylinePath.length > 1) {
-              let sy = new this.BMap.Symbol(BMap_Symbol_SHAPE_FORWARD_OPEN_ARROW, {
-                scale: 0.6, // 图标缩放大小
-                strokeColor: "#fff", // 设置矢量图标的线填充颜色
-                strokeWeight: "3" // 设置线宽
-              });
-              let icons = new this.BMap.IconSequence(sy, '5px', '100px', false);
-              this.icons.push(icons)
-            }
-            this.polyline = new this.BMap.Polyline(this.polylinePath, {
-              strokeColor: "green",
-              strokeWeight: 4,
-              strokeOpacity: 1,
-              arrow: true,
-              icons: this.icons
-            });
-            this.$refs.BdMap.map.addOverlay(this.polyline);
+          if (!res.rows || res.rows.length == 0) {
+            that.$message.warning("当前工单没有历史轨迹！");
+            return;
           }
-          this.loading = false
-        },
-      )
-    },
-    // 获取实时轨迹坐标点
-    async getNowPoition(data) {
-      this.loading = true
-      this.polylinePath = []
-      if (this.polyline) {
-        this.$refs.BdMap.map.removeOverlay(this.polyline);  // 移除上一个 Polyline
-      }
-      let arr = []
-      await searchNow(data).then(
-        res => {
-          // 去除卡屏数据
-          if (res.data.length > 0) {
-            res.data = res.data.filter(i => i.longitude > 1 && i.latitude > 1)
+          if (res.rows.length > 0) {
+            res.rows = res.rows.filter(i => i.longitude > 1 && i.latitude > 1)
           }
-          if (res.data.length > 0) {
-            // 速度拿最后一个数据的
-            this.info.speed = res.data[res.data.length - 1]?.speed
-            this.startPosition = { lng: Number(res.data[0].longitude), lat: Number(res.data[0].latitude) }
-            // this.endPosition = {lng: Number(res.data[res.data.length-1].longitude), lat: Number(res.data[res.data.length-1].latitude)}
-          }
-          res.data.map((item) => {
-            if (item.latitude && item.longitude)
-              // arr.push({ lng: Number(item.longitude), lat: Number(item.latitude) })
-              arr.push(new this.BMap.Point(Number(item.longitude), Number(item.latitude)))
-          })
-          this.polylinePath = arr
-          if (this.polylinePath.length > 1) {
-            this.carPosition = this.polylinePath[this.polylinePath.length - 1]
-            let sy = new this.BMap.Symbol(BMap_Symbol_SHAPE_FORWARD_CLOSED_ARROW, {
-              scale: 0.6, // 图标缩放大小
-              strokeColor: "#fff", // 设置矢量图标的线填充颜色
-              strokeWeight: "3" // 设置线宽
-            });
-            let icons = new this.BMap.IconSequence(sy, '5px', '100px', false);
-            this.icons.push(icons)
-          } else {
-            // 没轨迹展示车标位置
-            let arrPoint = []
-            arrPoint.push(new this.BMap.Point(Number(this.$route.query.lng), Number(this.$route.query.lat)))
-            this.carPosition = arrPoint
-          }
-          this.polyline = new this.BMap.Polyline(this.polylinePath, {
-            strokeColor: "green",
-            strokeWeight: 4,
-            strokeOpacity: 1,
-            arrow: true,
-            icons: this.icons
+
+          playingPolylines.forEach(polyline => {
+            map.remove(polyline);
           });
-          this.$refs.BdMap.map.addOverlay(this.polyline);
-          this.loading = false
+          playingPolylines = [];
+
+          // if (layerIcon && layerIcon.length) {
+          //   layerIcon.forEach((marker, i) => {
+          //     marker.hide();
+          //   });
+          // }
+
+
+
+          let lineArr = []
+          let url = require('@/assets/start.png');
+          let url2 = require('@/assets/end.png');
+          layerIcon.push(new AMap.Marker({
+            position: [res.rows[0].longitude, res.rows[0].latitude],
+            icon: url,
+            anchor: "center",
+            visible: true,
+            offset: new AMap.Pixel(0, 0),
+
+          })
+          )
+          map.add(layerIcon[layerIcon.length - 1]);
+
+
+          layerIcon.push(new AMap.Marker({
+            position: [res.rows[res.rows.length - 1].longitude, res.rows[res.rows.length - 1].latitude],
+            icon: url2,
+            anchor: "center",
+            offset: new AMap.Pixel(0, 0),
+
+          })
+          )
+
+
+          map.add(layerIcon[layerIcon.length - 1]);
+
+        
+          // that.openInfo({ ...res.rows[res.rows.length - 1], ...data, ...this.info }, 0)
+
+          res.rows.forEach(item => { lineArr.push([item.longitude, item.latitude]) })
+  var distance = Math.round(AMap.GeometryUtil.distanceOfLine(lineArr));
+   that.openInfo({ ...res.rows[res.rows.length - 1], ...data, ...this.info }, 0,distance > 0 ? this.preciseDiv(distance, 1000) : 0)
+
+          // 绘制轨迹
+          var polyline = new AMap.Polyline({
+            map: map,
+            path: lineArr,
+            showDir: true,
+            strokeColor: "#28F",  //线颜色
+            strokeWeight: 6,      //线宽
+          });
+          playingPolylines.push(polyline);
+
+          var passedPolyline = new AMap.Polyline({
+            map: map,
+            strokeColor: "#AF5",  //线颜色
+            strokeWeight: 6,      //线宽
+          });
+          playingPolylines.push(passedPolyline);
+          map.setFitView();
+
+          this.loading = false;
+
+
+
+
+          // var distance = Math.round(AMap.GeometryUtil.distanceOfLine(lineArr));
+
+          // console.log("distance", distance);
         }
       )
     },
+    convertFrom(lnglat, type) {
+      // 百度转高德，只能一个一个转
+      return new Promise((resolve, reject) => {
+        AMap.convertFrom(lnglat, type, function (_status, result) {
+          if (result.info === 'ok') {
+            resolve(result.locations[0]);
+          } else {
+            reject(new Error(result.info));
+          }
+        });
+      });
+    },
+
+    // 获取实时轨迹坐标点
+    async getNowPoition(data) {
+      // 地图 SDK 尚未加载完成时直接返回，避免 new AMap.Marker 报错
+      if (typeof AMap === 'undefined' || !map) {
+        this.$message.warning("地图加载中，请稍后再试");
+        return;
+      }
+      let that = this;
+      this.loading = true
+      this.polylinePath = []
+      // 记录正在播放的车辆索引
+      playingMarkerIndex = 0;
+      // 更新按钮状态
+      // buttonState.value = 'playing';
+      if (layerIcon && layerIcon.length) {
+        layerIcon.forEach((marker, i) => {
+          marker.hide();
+          hiddenMarkers.push(i);
+        });
+      }
+
+
+
+      // import mapdw from '@/assets/mapdw.png'
+      let arr = []
+      await searchNow(data).then(
+        res => {
+          console.log("res.data", res.data)
+          if (!res.data || res.data.length == 0) {
+            that.$message.warning("车辆轨迹为空！");
+            return;
+          }
+
+
+          playingPolylines.forEach(polyline => {
+            map.remove(polyline);
+          });
+          playingPolylines = [];
+
+          if (layerIcon && layerIcon.length) {
+            layerIcon.forEach((marker, i) => {
+              marker.hide();
+            });
+          }
+
+
+
+          let lineArr = []
+          let url = require('@/assets/start.png');
+          let url2 = require('@/assets/car.png');
+          layerIcon.push(new AMap.Marker({
+            position: [res.data[0].longitude, res.data[0].latitude],
+            icon: url,
+            anchor: "center",
+            visible: true,
+            offset: new AMap.Pixel(0, 0),
+
+          })
+          )
+          map.add(layerIcon[layerIcon.length - 1]);
+
+
+          layerIcon.push(new AMap.Marker({
+            position: [res.data[res.data.length - 1].longitude, res.data[res.data.length - 1].latitude],
+            icon: url2,
+            anchor: "center",
+            // visible: true,
+            offset: new AMap.Pixel(0, 0),
+
+          })
+          )
+
+
+          map.add(layerIcon[layerIcon.length - 1]);
+
+
+
+          res.data.forEach(item => { lineArr.push([item.longitude, item.latitude]) })
+          let distance = Math.round(AMap.GeometryUtil.distanceOfLine(lineArr));
+          console.log("distance", distance);
+          that.openInfo({ ...res.data[res.data.length - 1], ...data, ...this.info }, 0, distance > 0 ? this.preciseDiv(distance, 1000) : 0)
+          // 绘制轨迹
+          var polyline = new AMap.Polyline({
+            map: map,
+            path: lineArr,
+            showDir: true,
+            strokeColor: "#28F",  //线颜色
+            strokeWeight: 6,      //线宽
+          });
+          playingPolylines.push(polyline);
+
+          var passedPolyline = new AMap.Polyline({
+            map: map,
+            strokeColor: "#AF5",  //线颜色
+            strokeWeight: 6,      //线宽
+          });
+          playingPolylines.push(passedPolyline);
+          map.setFitView();
+
+          // 再次检查 layerIcon[index] 是否存在
+          if (layerIcon[0]) {
+            // layerIcon[0].on('moving', function (e) {
+            //   passedPolyline.setPath(e.passedPath);
+            //   map.setCenter(e.target.getPosition(), true);
+
+            //   // 应用方向偏移量，使车辆图片朝向前进方向
+            //   const currentAngle = e.target.getAngle();
+            //   const adjustedAngle = currentAngle + this.directionOffset;
+            //   layerIcon[playingMarkerIndex].setAngle(adjustedAngle);
+            // });
+
+            // 轨迹播放完成事件
+            // layerIcon[index].on('moveend', function (e) {
+            //   // 自动关闭回放
+            //   stopAnimationAuto();
+            // });
+
+            // 放大到焦点车辆
+            // map.setFitView();
+
+            // layerIcon[0].moveAlong(lineArr, {
+            //   // 每一段的时长
+            //   duration: 500,//可根据实际采集时间间隔设置
+            //   // JSAPI2.0 是否延道路自动设置角度在 moveAlong 里设置
+            //   autoRotation: true,
+            // });
+          }
+
+
+          console.log(111, this.polyline)
+          this.loading = false;
+
+
+
+          //   var distance = Math.round(AMap.GeometryUtil.distanceOfLine(lineArr));
+
+          // console.log("distance2", distance);
+
+
+        }
+      )
+    }, getDecimalLength(num) {
+      const parts = num.toString().split('.');
+      return parts[1] ? parts[1].length : 0;
+    }, preciseDiv(a, b) {
+      const aDecimals = this.getDecimalLength(a);
+      const bDecimals = this.getDecimalLength(b);
+      const factorA = Math.pow(10, aDecimals);
+      const factorB = Math.pow(10, bDecimals);
+      return (Math.round(a * factorA) / Math.round(b * factorB)) * Math.pow(10, bDecimals - aDecimals);
+    },
+
+    startAnimation(vehicleId, companyId, index) {
+      if (!vehicleId) {
+        this.$message.warning("车辆信息有误！");
+        return;
+      }
+
+      // 检查 layerIcon 和 index 是否有效
+      if (!layerIcon || !layerIcon[index]) {
+        this.$message.warning("车辆标记不存在！");
+        return;
+      }
+
+
+      // 记录正在播放的车辆索引
+      playingMarkerIndex = index;
+
+      // 更新按钮状态
+      // buttonState.value = 'playing';
+
+      // 隐藏其他车辆标记
+      layerIcon.forEach((marker, i) => {
+        if (i !== index) {
+          marker.hide();
+          hiddenMarkers.push(i);
+        }
+      });
+
+
+    },
+
+
+
     changeSwitch(e) {
       this.getInWorkOrder()
       this.isLaunch = e
@@ -733,7 +880,160 @@ export default {
     },
     routerBack() {
       this.$router.back()
+    },
+
+
+    initMap() {
+      // 返回加载 Promise，供依赖地图的逻辑在调用前 await，避免 AMap 未就绪时报错
+      return AMapLoader.load({
+        key: "e6ccaaf7bdcc8d83bb1dbb5f20bc0309", // 申请好的Web端开发者Key，首次调用 load 时必填
+        version: "2.0", // 指定要加载的 JSAPI 的版本，缺省时默认为 1.4.15
+        plugins: ["AMap.Scale", "AMap.ToolBar", "AMap.ControlBar", 'AMap.Geocoder', 'AMap.Marker', 'AMap.CitySearch', 'AMap.Geolocation', 'AMap.AutoComplete', 'AMap.InfoWindow', 'AMap.DistrictSearch', 'AMap.Object3DLayer', 'AMap.Autocomplete', 'AMap.PlaceSearch', 'AMap.OverView', 'AMap.MapType', 'AMap.PolyEditor', 'AMap.CircleEditor', , "AMap.HawkEye", "AMap.MouseTool", 'AMap.MoveAnimation'], // 需要使用的的插件列表，如比例尺'AMap.Scale'等 'AMapUI': { // 是否加载 AMapUI
+        'AMapUI': { // 是否加载 AMapUI
+          'version': '1.1', // AMapUI 缺省 1.1
+          'plugins': ['overlay/SimpleMarker', 'overlay/SvgMarker'] // 需要加载的 AMapUI ui插件
+        },
+        'Loca': { // 是否加载 Loca， 缺省不加载
+          'version': '2.0.0' // Loca 版本，缺省 1.3.2
+        }
+
+      }).then((AMapPro) => {
+        AMap = AMapPro
+        Loca = window.Loca
+        map = new AMap.Map("container", {
+          center: [112.523842, 37.8158], //初始地图中心点
+          zoom: 7,
+          showLabel: true,
+          viewMode: '2D',
+        });
+
+
+
+        // 行政线 - 省级
+        var distProvince = new AMap.DistrictLayer.Province({
+          zIndex: 10, //设置图层层级
+          zooms: [2, 20], //设置图层显示范围
+          adcode: "140000", //设置行政区 adcode
+          depth: 0, //设置数据显示层级，0：显示国家面，1：显示省级
+        });
+
+        // 设置省级行政区图层样式
+        distProvince.setStyles({
+          "stroke-width": 2, //描边线宽
+          "province-stroke": "#ADB0B8", //描边颜色
+          fill: "rgba(0,0,0,0)",
+        });
+
+        // 市级行政区
+        var distCity = new AMap.DistrictLayer.Province({
+          zIndex: 11, //设置图层层级，比省级高一层
+          zooms: [2, 20], //设置图层显示范围
+          adcode: "140000", //设置行政区 adcode
+          depth: 2, //设置数据显示层级，2：显示市一级
+        });
+
+
+
+        // 设置市级行政区图层样式
+        distCity.setStyles({
+          "stroke-width": 1, //描边线宽
+          "city-stroke": "#ADB0B8", //描边颜色
+          fill: "rgba(0,0,0,0)", // 初始透明
+        });
+
+        map.add(distProvince);
+        map.add(distCity);
+
+
+
+
+
+
+
+        loca = new Loca.Container({
+          map,
+        });
+        window._loca = loca;
+        console.log(222)
+
+
+
+
+
+
+
+
+
+
+
+
+
+      })
+    },
+
+    openInfo(item, index, mileage) {
+      // 检查 layerIcon 和 index 是否有效
+
+      if (!layerIcon || !layerIcon[index]) {
+        console.error('Invalid marker index:', index);
+        return;
+      }
+
+      var infowin = [];
+
+      infowin.push(`<div style='text-align:left;padding:0 12px;height:24px;line-height:24px;background:#FF6000;color:#fff'>【${item.title}】${item.vehcli}</div>`);
+      infowin.push(`<div style='padding:0 12px;text-align:left;margin-top:4px'><i class='el-icon-caret-right'></i>任务类型：${item.typeName}</div>`);
+      if (item.type == 2 && !this.isShow) {
+        infowin.push(`<div style='padding:0 12px;text-align:left;'><i class='el-icon-caret-right'></i>清障类型：${item.saveType}</div>`);
+      }
+      if (this.isShow) {
+        infowin.push(`<div style='padding:0 12px;text-align:left;'><i class='el-icon-caret-right'></i>时间：${item.time}</div>`);
+        infowin.push(`<div style='padding:0 12px;text-align:left;'><i class='el-icon-caret-right'></i>速度：${item.speed || 0}km/h</div>`);
+      }
+      infowin.push(`<div style='padding:0 12px;text-align:left;'><i class='el-icon-caret-right'></i>位置：${item.location || item.patrolRoadName}</div>`);
+      if (item.type == 1 && !this.isShow) {
+        infowin.push(`<div style='padding:0 12px;text-align:left;'><i class='el-icon-caret-right'></i>巡查里程：${item.driveMileage || 0}</div>`);
+      }
+      if (item.type == 2 && !this.isShow) {
+        infowin.push(`<div style='padding:0 12px;text-align:left;'><i class='el-icon-caret-right'></i>行驶里程：${item.totalMileage || 0}</div>`);
+      }
+      infowin.push(`<div style='padding:0 12px;text-align:left;'><i class='el-icon-caret-right'></i>流程节点：${item.statusName}</div>`);
+      infowin.push(`<div style='padding:0 12px;text-align:left;'><i class='el-icon-caret-right'></i>${item.type == 1 ? '巡查' : '清障'}人员：${item.usrName}</div>`);
+      infowin.push(`<div style='padding:0 12px;text-align:left;'><i class='el-icon-caret-right'></i>${item.type == 1 ? '巡查' : '清障'}开始时间：${item.startTime}</div>`);
+      if (item.type == 2 && !this.isShow) {
+        infowin.push(`<div style='padding:0 12px;text-align:left;'><i class='el-icon-caret-right'></i>被救援车号：${item.bsaveCar || '-'}</div>`);
+      }
+      infowin.push(`<div style='padding:0 12px;text-align:left;'><i class='el-icon-caret-right'></i>设备平台：${item.devicePlatformDesc}</div>`);
+      if (mileage > 0) {
+        infowin.push(`<div style='padding:0 12px;text-align:left;' ><i class='el-icon-caret-right'></i>行驶公里数：${mileage}公里</div>`);
+      }
+
+      infowin.push(`<div style='padding:0 12px 4px;text-align:left;'><img src='${require('@/assets/shipin.png')}' onclick='openVideoView(${JSON.stringify(this.info)})' style='width:20px;height:20px;margin:10px 10px 0;cursor:pointer;' alt=''></div>`);
+
+
+      infowin.push("</div>");
+
+      // 使用正确的 index 而不是 layerIcon.length - 1
+      layerIcon[index].content = infowin.join("<br/>");
+
+      if (!window.openVideoView) {
+        window.openVideoView = this.openVideoView;
+      }
+
+
+
+      infoWindow = new AMap.InfoWindow({
+        content: infowin.join(""),
+        offset: new AMap.Pixel(0, -30),
+      });
+      infoWindow.open(map, [item.longitude, item.latitude]);
     }
+
+
+
+
+
+
   },
   beforeDestroy() {
   },
@@ -741,6 +1041,10 @@ export default {
 </script>
 
 <style scoped lang="scss">
+#container {
+  width: 100%;
+  height: calc(100vh - 140px);
+}
 .app_container {
   width: 100%;
   position: relative;
@@ -749,9 +1053,9 @@ export default {
     margin: 4px 0;
     font-size: 14px;
     width: 100%;
-    background-color: #FFFFFF;
+    background-color: #ffffff;
     color: #000;
-    border: 2px solid #FF6000;
+    border: 2px solid #ff6000;
     box-sizing: border-box;
   }
 
@@ -759,14 +1063,11 @@ export default {
     width: 100%;
     min-height: 847px;
 
-
     .rightBox {
       width: 100%;
       min-height: 847px;
-
     }
   }
-
 
   .tree_wrap {
     position: absolute;
@@ -809,11 +1110,18 @@ export default {
 }
 </style>
 <style>
-.xxx_tree.el-tree--highlight-current .el-tree-node>.el-tree-node__children>.is-checked>.el-tree-node__content>.el-tree-node__label {
+.xxx_tree.el-tree--highlight-current
+  .el-tree-node
+  > .el-tree-node__children
+  > .is-checked
+  > .el-tree-node__content
+  > .el-tree-node__label {
   color: #ff6000 !important;
 }
 
-.xxx_tree.el-tree--highlight-current .el-tree-node.is-current>.el-tree-node__content {
+.xxx_tree.el-tree--highlight-current
+  .el-tree-node.is-current
+  > .el-tree-node__content {
   color: #ff6000 !important;
 }
 </style>

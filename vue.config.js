@@ -35,23 +35,22 @@ module.exports = {
     // port: port,
     port: '8088',
     open: false,
+    https: true,
     proxy: {
       // detail: https://cli.vuejs.org/config/#devserver-proxy
       [process.env.VUE_APP_BASE_API]: {
-
-        // target: `http://10.0.23.126:8081`,
-        target: `https://www.sxjklcbh.com.cn:25443/prod-api`,
+        // target: `http://10.0.25.126:8081`,
+        // target: `https://www.sxjklcbh.com.cn:25443/prod-api`,
+        //  target: `http://1.71.80.83:1181/prod-api`,
         // target: `https://sxlc.yicheyilu.com:1181/prod-api`,
         // target: `http://roadapp.xiange.online:8088/prod-api`,
-
         // target: `http://localhost:9901`,
         // target: `http://10.0.202.56:1181/prod-api`,
-        // 业主正式环境
         // target: `https://luchanxcx.sxjkszjt.com:9090/prod-api`,
         // target: `https://roadproduct.gdheyi.com.cn/prod-api`,
         // target: `https://sxlc.gdheyi.com.cn/prod-api`,
-
         // target: `http://10.0.202.37:9901`,
+        target: `http://services.sxjk-cloud.com:13753/prod-api`,
 
 
         changeOrigin: true,
@@ -59,6 +58,22 @@ module.exports = {
           ['^' + process.env.VUE_APP_BASE_API]: ''
         }
       },
+      // 海康 HLS(m3u8)同源代理：/hls/xxx -> https://211.142.13.13:83/xxx
+      // 注意：211.142.13.13:83 是 HTTPS 端口（用 http 访问会 400/504）；secure:false 容忍自签证书
+      '/hls': {
+        target: 'https://211.142.13.13:83',
+        changeOrigin: true,
+        secure: false,
+        pathRewrite: { '^/hls': '' }
+      },
+      // '/artemis': {
+      //   target: `https://211.142.13.13:50443/artemis`,
+      //   changeOrigin: true,
+      //   pathRewrite: {
+      //     '^/artemis': ''
+      //   }
+      // },
+
     },
     disableHostCheck: true
   },

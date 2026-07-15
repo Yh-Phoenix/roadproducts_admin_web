@@ -918,9 +918,10 @@ export default {
                 });
                 return
             } else {
-                this.fileName = row.attach.fileName
-                this.fileUrl = this.baseUrl + row.attach.fileUrl
-                this.perviewFile = true
+            console.log(row.attach.fileUrl,this.baseUrl)
+                // this.fileName = row.attach.fileName
+                // this.fileUrl = this.baseUrl + row.attach.fileUrl
+                // this.perviewFile = true
             }
         },
         async _returnRes(row) {
